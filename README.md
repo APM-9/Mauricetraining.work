@@ -8,6 +8,7 @@ Live at https://ashantimaurice.com (GitHub Pages, served from `main`; custom dom
 |---|---|
 | Fight record (MMA / BJJ) | `assets/site.js` → `record` |
 | Next fight + countdown | `assets/site.js` → `nextFight` (leave `date` empty to show "TBA") |
+| Fight tickets (GA / VIP) | `assets/site.js` → `nextFight.tickets`, `ticketLabel`, `vipTickets`, `vipLabel` |
 | Email, Instagram, Calendly link | `assets/site.js` (top) |
 | Shirt stock / prices | `assets/shop.js` → `SHIRTS` and `PRICES` (0 = sold out) |
 | Past fights | `fights.html` → "Past fights" section (copy the `<article class="card bout">` block) |
@@ -30,3 +31,5 @@ Every page uses the design in `assets/v2.css` and `assets/v2.js` (header, menu, 
 Web-sized photos live in `img/`. The full-size originals in the repo root are no longer used by the pages.
 
 Old shirt links (`black-shirt.html` etc.) redirect to `merch.html#<color>`.
+
+**After editing `assets/site.js`**, bump the `?v=` number on `<script src="assets/site.js?v=...">` in fights.html, coaching.html and web-design.html, so visitors' browsers load the new version instead of a cached copy.
