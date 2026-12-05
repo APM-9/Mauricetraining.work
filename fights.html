@@ -160,7 +160,7 @@ document.getElementById("sponsCtas").innerHTML = ctaHTML("Sponsor", href("contac
         ${f.type ? `<p class="type" data-fade="300">${f.type}</p>` : ""}
         <dl data-rise="360"><dt>Date</dt><dd>${when.toLocaleDateString(undefined, { weekday: "short", month: "long", day: "numeric", year: "numeric" })}</dd>${f.opponent ? `<dt>Opponent</dt><dd>${f.opponent}</dd>` : ""}${f.venue ? `<dt>Venue</dt><dd>${f.venue}</dd>` : ""}</dl>
         <div class="cd" id="cd" data-rise="460"></div>
-        ${f.tickets ? `<span data-rise="540">${ctaHTML("Tickets & stream", f.tickets, { target: ext })}</span>` : ""}
+        ${f.tickets ? `<span data-rise="540">${ctaHTML(f.ticketLabel || "Tickets & stream", f.tickets, { target: ext })}</span>` : ""}
       </div></div>`;
     const cd = document.getElementById("cd");
     const tick = () => {
