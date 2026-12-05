@@ -25,7 +25,8 @@ window.SITE = {
     venue: "Invitation only · location undisclosed",
     weight: "",
     poster: "img/fight/si001-poster.jpg",
-    tickets: ""
+    tickets: "https://buy.stripe.com/4gMeVcgM442F4nb4WS0sU04",
+    ticketLabel: "Buy tickets · General admission $60"
   },
 
   /* ================= FITNESS COACHING: TRUST DETAILS =================
@@ -363,7 +364,7 @@ window.SITE = {
       "<p>" + dateText + (f.venue ? " · " + f.venue : "") + "</p>" +
       (f.opponent ? "<p>vs <strong>" + f.opponent + "</strong>" + (f.weight ? " · " + f.weight : "") + "</p>" : "") +
       '<div class="countdown" aria-live="off"></div>' +
-      (f.tickets ? '<a class="btn small" href="' + f.tickets + '" target="_blank" rel="noopener">Tickets &amp; stream</a>' : "") +
+      (f.tickets ? '<a class="btn small" href="' + f.tickets + '" target="_blank" rel="noopener">' + (f.ticketLabel || "Tickets &amp; stream") + '</a>' : "") +
       "</div></div>";
     var cd = box.querySelector(".countdown");
     function tick() {
