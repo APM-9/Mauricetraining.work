@@ -143,8 +143,10 @@ img{display:block;max-width:100%}
 .bp dl{margin:1rem 0 0;display:grid;gap:.375rem;font-size:var(--type-body);text-transform:uppercase;line-height:.9}
 .bp dd{margin:0}
 .bp .cd{display:flex;gap:.5rem;margin-top:1rem}
-.bp .tix{display:inline-flex;gap:.4rem;margin-top:1rem;padding:.55rem .8rem;background:var(--accent);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background 200ms}
+.bp .tix{display:inline-flex;gap:.4rem;margin:1rem .4rem 0 0;padding:.55rem .8rem;background:var(--accent);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background 200ms}
 .bp .tix:hover{background:var(--foreground)}
+.bp .tix.vip{background:transparent;color:var(--foreground);box-shadow:inset 0 0 0 1px var(--foreground)}
+.bp .tix.vip:hover{background:var(--foreground);color:#fff}
 .bp .cd span{flex:1;text-align:center;font-size:.6rem;letter-spacing:.06em;color:var(--foreground-muted);text-transform:uppercase}
 .bp .cd b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.6rem;line-height:1;color:var(--foreground);letter-spacing:-.04em}
 .stats3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1.25rem;margin:1.5rem 0 0}
@@ -361,6 +363,7 @@ img{display:block;max-width:100%}
             <dl><dt><b>Savage Invitational 001</b></dt><dd>Folkstyle vs BJ Clagon</dd><dd><time datetime="2026-12-20">Sun 20 Dec 2026</time></dd></dl>
             <div class="cd" id="heroCountdown" aria-live="off"></div>
             <a class="tix" href="https://buy.stripe.com/4gMeVcgM442F4nb4WS0sU04" target="_blank" rel="noopener">Buy tickets · GA $60 <span aria-hidden="true">↗</span></a>
+            <a class="tix vip" href="https://buy.stripe.com/eVqfZg2Vebv75rfahc0sU05" target="_blank" rel="noopener">VIP tickets <span aria-hidden="true">↗</span></a>
           </div>
           <div class="bp">
             <svg class="c tl"><use href="#corner"/></svg><svg class="c tr"><use href="#corner"/></svg><svg class="c bl"><use href="#corner"/></svg><svg class="c br"><use href="#corner"/></svg>
