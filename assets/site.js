@@ -28,7 +28,7 @@ window.SITE = {
     tickets: "https://buy.stripe.com/4gMeVcgM442F4nb4WS0sU04",
     ticketLabel: "Buy tickets · General admission $60",
     vipTickets: "https://buy.stripe.com/eVqfZg2Vebv75rfahc0sU05",
-    vipLabel: "VIP tickets"
+    vipLabel: "VIP tickets · $100"
   },
 
   /* ================= FITNESS COACHING: TRUST DETAILS =================
