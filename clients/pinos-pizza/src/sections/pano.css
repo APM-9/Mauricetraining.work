@@ -1,0 +1,15 @@
+.pano { position: relative; height: 100svh; overflow: hidden; background: #2A1712; color: var(--dough); }
+.pano__track { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: 3 / 1; will-change: transform; }
+.pano__img { width: 100%; height: 100%; object-fit: cover; }
+.pano__tag {
+  position: absolute; background: var(--dough); color: var(--char); font-size: 14px; font-weight: 500;
+  padding: 10px 14px; border-radius: 12px; border: 2.5px solid var(--char); box-shadow: 4px 4px 0 var(--char);
+  display: grid; gap: 2px; white-space: nowrap;
+}
+.pano__tag b { font: 400 16px/1.1 var(--display); }
+.pano__tag::before { content: ''; position: absolute; left: 18px; top: -9px; width: 14px; height: 14px; border-radius: 50%; background: var(--tomato); border: 2.5px solid var(--char); }
+.pano__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 6, 4, .88) 0%, rgba(10, 6, 4, .4) 40%, transparent 65%); pointer-events: none; }
+.pano__copy { position: absolute; left: calc(var(--frame) + 24px); right: 24px; bottom: 40px; pointer-events: none; }
+.pano__kicker { font: 700 15px/1 var(--body); letter-spacing: .25em; text-transform: uppercase; color: #A8D86A; margin-bottom: 10px; }
+.pano__title { font-size: clamp(76px, 14vw, 230px); color: var(--crust); text-shadow: var(--hard); }
+.pano__cap { max-width: 430px; margin-top: 16px; font-weight: 500; }

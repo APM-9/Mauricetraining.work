@@ -1,0 +1,21 @@
+.strips { position: relative; z-index: 8; height: 190px; margin: -95px 0; pointer-events: none; overflow-x: clip; }
+.strip { position: absolute; left: -10vw; width: 120vw; overflow: hidden; border-block: 2.5px solid var(--char); }
+.strip--char { top: 30px; background: var(--char); color: var(--dough); rotate: -4deg; }
+.strip--dough { top: 88px; background: var(--dough); color: var(--char); rotate: 3deg; }
+.strip__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.strip--reverse .strip__track { animation-direction: reverse; }
+.strip__group { display: flex; align-items: center; flex-shrink: 0; }
+.strip__item { display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px; font: 400 26px/1 var(--display); white-space: nowrap; }
+.strip__item img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.strip__item::after { content: '✦'; font-size: 18px; color: var(--basil); margin-left: 8px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.strips--single { height: 120px; margin: 0 0 -60px; background: var(--crust); }
+.strips--single .strip { top: 28px; }
+.strip--tilt { rotate: -2.5deg; }
+@media (max-width: 760px) {
+  .strip__item { font-size: 19px; padding: 9px 14px; }
+  .strip__item img { width: 34px; height: 34px; }
+  .strips { height: 150px; margin: -75px 0; }
+  .strip--dough { top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .strip__track { animation: none; } }

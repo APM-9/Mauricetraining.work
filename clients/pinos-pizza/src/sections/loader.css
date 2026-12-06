@@ -1,0 +1,10 @@
+.loader {
+  position: fixed; inset: 0; z-index: 100; background: var(--night); color: var(--night);
+  display: grid; place-items: center;
+}
+.loader__inner { display: grid; justify-items: center; gap: 22px; }
+.loader__slice { width: min(46vw, 220px); overflow: visible; }
+.loader__slice * { transform-box: fill-box; transform-origin: 50% 100%; }
+.loader__caption { font: 400 clamp(20px, 3vw, 30px)/1 var(--display); color: var(--dough); text-shadow: var(--hard); }
+.loader__wave { position: absolute; left: 0; top: 100%; width: 100%; height: 60px; display: block; }
+.loader.is-done { pointer-events: none; }

@@ -1,0 +1,34 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--tomato); color: var(--char);
+  font-family: var(--body); font-size: 17px; line-height: 1.5;
+  overflow-x: clip;
+}
+body.is-loading { overflow: hidden; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+.display, h1, h2 { font-family: var(--display); font-weight: 400; line-height: .95; }
+
+/* Buttons: pill, 2.5px char border, 5px hard shadow */
+.btn {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: .72em 1.35em; border-radius: 999px; border: 2.5px solid var(--char);
+  font: 700 16px/1 var(--body); text-decoration: none; white-space: nowrap;
+  box-shadow: var(--btn-shadow); cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--char); }
+.btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--char); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--basil); outline-offset: 3px; }
+.btn--char { background: var(--char); color: var(--dough); }
+.btn--dough { background: var(--dough); color: var(--char); }
+.btn--basil { background: var(--basil); color: var(--char); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+}

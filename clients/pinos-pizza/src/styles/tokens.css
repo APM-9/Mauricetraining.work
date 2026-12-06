@@ -1,0 +1,19 @@
+/* Design tokens — Pino's poster palette. Change brand colors here. */
+:root {
+  --tomato: #E03A23;   /* hero and closing */
+  --dough:  #F7EEDB;   /* cream: text over color, paper */
+  --char:   #1A1614;   /* hard shadow, text, buttons */
+  --night:  #1F3263;   /* menu, 9 AM, loader */
+  --crust:  #F2A93B;   /* wall, giant words */
+  --basil:  #6BAA3A;   /* accents, 12 PM */
+  --tomato-deep: #C02E1A;
+
+  --display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --body: 'Zen Kaku Gothic New', system-ui, sans-serif;
+
+  --hard: 0.055em 0.055em 0 var(--char);  /* hard offset text shadow, never an outline */
+  --btn-shadow: 5px 5px 0 var(--char);
+  --radius-card: 22px;
+  --frame: 2.2vw;
+  --nav-h: 76px;
+}

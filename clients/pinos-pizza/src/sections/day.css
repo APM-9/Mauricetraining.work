@@ -1,0 +1,42 @@
+.day { position: relative; height: 100svh; background: var(--night); color: var(--dough); overflow: hidden; }
+.day__inner {
+  height: 100%; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3vw;
+  padding: calc(var(--nav-h) + 20px) calc(var(--frame) + 24px) 26px;
+}
+.day__text { display: grid; grid-template-rows: 1fr auto auto 1fr; }
+.day__hours { grid-row: 2; position: relative; height: 0.95em; font-size: clamp(110px, 17vw, 270px); }
+.day__hour {
+  position: absolute; left: 0; top: 0; font: 400 1em/.95 var(--display); text-shadow: var(--hard);
+  white-space: nowrap; color: inherit;
+}
+.day__hour small { font-size: .3em; margin-left: .08em; letter-spacing: .02em; }
+.day__copies { grid-row: 3; position: relative; height: 190px; margin-top: 22px; }
+.day__copy { position: absolute; inset: 0; max-width: 470px; }
+.day__copy h2 { font-size: clamp(30px, 3.4vw, 50px); text-shadow: var(--hard); margin-bottom: 14px; }
+.day__copy p { font-size: 17px; font-weight: 500; }
+.day__photos { position: relative; }
+.day__pair { position: absolute; inset: 0; }
+.day__pair img {
+  position: absolute; width: min(20vw, 300px); aspect-ratio: 3 / 4; object-fit: cover;
+  border: 8px solid var(--dough); border-radius: 14px; box-shadow: 0 0 0 2.5px var(--char), 8px 8px 0 2.5px var(--char);
+}
+.day__pair img:first-child { left: 6%; top: 10%; rotate: -6deg; }
+.day__pair img:last-child { left: 44%; top: 30%; rotate: 5deg; }
+.day__pills { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 3; }
+.day__pills button {
+  font: 700 14px/1 var(--body); padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: inherit; border: 2.5px solid currentColor;
+}
+.day__pills button.is-active { background: var(--dough); color: var(--char); border-color: var(--char); box-shadow: 3px 3px 0 var(--char); }
+@media (max-width: 760px) {
+  .day__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: calc(var(--nav-h) + 6px) 20px 80px; gap: 0; }
+  .day__text { grid-template-rows: 0 auto auto 0; }
+  .day__hours { font-size: 30vw; }
+  .day__copies { height: 175px; margin-top: 12px; }
+  .day__copy p { font-size: 15.5px; }
+  .day__pair img { width: 40vw; border-width: 6px; }
+  .day__pair img:first-child { left: 4%; top: 4%; }
+  .day__pair img:last-child { left: 46%; top: 14%; }
+  .day__pills { gap: 6px; bottom: 20px; }
+  .day__pills button { padding: 9px 10px; font-size: 12.5px; white-space: nowrap; }
+}

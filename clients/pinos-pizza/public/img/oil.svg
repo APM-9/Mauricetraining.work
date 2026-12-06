@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 520">
+<rect x="82" y="20" width="56" height="70" rx="10" fill="#1A1614"/>
+<path d="M90 90 h40 v60 q60 30 60 110 v210 q0 30 -30 30 h-100 q-30 0 -30 -30 v-210 q0 -80 60 -110z" fill="#E36B1E" stroke="#1A1614" stroke-width="9"/>
+<path d="M45 300 h130 v150 h-130z" fill="#F7EEDB" stroke="#1A1614" stroke-width="6"/>
+<text x="110" y="355" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" fill="#C4241D">HOT</text>
+<text x="110" y="395" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" fill="#1A1614">OIL</text>
+<path d="M60 200 q10 -40 40 -60" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5"/>
+</svg>
