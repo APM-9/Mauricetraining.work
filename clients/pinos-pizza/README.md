@@ -37,12 +37,16 @@ customer quotes on the pizza wall (John, Michelle, Tony, as published on their s
 
 - **Online ordering link.** Their current site (built on bringDat) has "Order Lunch Specials Online". Every
   "Call to order" button dials (732) 634-9304 until we have that ordering link.
-- **Lunch specials for Tuesday–Friday**, if they want more than Monday's examples on the page.
+- **Lunch sheets change.** `public/lunch.html` shows the Mon–Fri sheets in `public/lunch/lunch-<day>.jpg`.
+  Replace those five images when the specials change.
 - **Facebook page URL.** The wall captions say "tag Pino's on Facebook". Link to the page once you have its address.
-- **Hours on the printed menu are small print.** They were read as Mon 10–8:30, Tue–Thu 10–10, Fri 10–11,
-  Sat 11–11, Sun 12–10. Double-check them with the owner.
+- **Hours conflict.** The printed menu says Mon 10–8:30, Tue–Thu 10–10, Fri 10–11, Sat 11–11, Sun 12–10
+  (used on this site). Their current website says Mon–Thu 10–10, Fri–Sat 11–11, Sun 12–10. Confirm with the owner,
+  then edit `src/motion/hours.js` and the ticket in `index.html`.
 - **Logo.** The nav uses the text "PINO'S". Swap in their logo file if they want it.
-- **Wall photos.** "Your photo here" placeholders. Use real customer photos only with permission.
+- **Wall photos.** Three cards use Pino's own food photos; three still say "Your photo here". Use customer photos only with permission.
+- **Photos** in `public/photos/` are cropped from screenshots of their current site, so they are phone resolution.
+  Ask for the originals for sharper images.
 
 ## Images
 

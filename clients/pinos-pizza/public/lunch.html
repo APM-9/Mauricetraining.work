@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunch specials — Pino's Pizza & Restaurant, Woodbridge, NJ</title>
+  <meta name="description" content="Pino's daily lunch specials, Monday to Friday, 10 AM to 2 PM, for pickup, delivery and dine-in." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    body { margin: 0; background: #6BAA3A; color: #1A1614; font: 500 16px/1.5 system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #E03A23; color: #F7EEDB; border-bottom: 3px solid #1A1614; }
+    h1 { margin: 0; font: 900 22px/1 'Arial Black', sans-serif; }
+    a.btn, .tabs button { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 2.5px solid #1A1614; background: #F7EEDB; color: #1A1614; font: 700 15px/1.2 system-ui, sans-serif; text-decoration: none; box-shadow: 4px 4px 0 #1A1614; cursor: pointer; }
+    a.btn--char { background: #1A1614; color: #F7EEDB; }
+    main { max-width: 820px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 20px; }
+    .lede { text-align: center; margin: 0; font-weight: 700; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .tabs button[aria-selected="true"] { background: #1A1614; color: #F7EEDB; }
+    .tabs button small { font-weight: 500; opacity: .75; }
+    main img { width: 100%; height: auto; border-radius: 12px; border: 6px solid #F7EEDB; box-shadow: 8px 8px 0 #1A1614; background: #fff; }
+    [hidden] { display: none !important; }
+    p.note { text-align: center; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="btn" href="./">← Back</a>
+    <h1>PINO'S · Lunch specials</h1>
+    <a class="btn btn--char" href="tel:+17326349304">Call (732) 634-9304</a>
+  </header>
+  <main>
+    <p class="lede">Monday to Friday, 10 AM to 2 PM. For pickup, delivery or dine-in.</p>
+    <div class="tabs" role="tablist" aria-label="Day">
+      <button type="button" role="tab" data-day="1" aria-controls="d1">Monday</button>
+      <button type="button" role="tab" data-day="2" aria-controls="d2">Tuesday</button>
+      <button type="button" role="tab" data-day="3" aria-controls="d3">Wednesday</button>
+      <button type="button" role="tab" data-day="4" aria-controls="d4">Thursday</button>
+      <button type="button" role="tab" data-day="5" aria-controls="d5">Friday</button>
+    </div>
+    <img id="d1" role="tabpanel" src="./lunch/lunch-monday.jpg" alt="Monday lunch specials, 10 AM to 2 PM: chicken cutlet with burrata, Pino Bolo rigatoni, penne vodka, salads, wraps and subs, from $8.50" />
+    <img id="d2" role="tabpanel" src="./lunch/lunch-tuesday.jpg" alt="Tuesday lunch specials, 10 AM to 2 PM: pan seared salmon, flounder scampi, linguine in garlic cream sauce, cheesesteak, wraps and salads" loading="lazy" />
+    <img id="d3" role="tabpanel" src="./lunch/lunch-wednesday.jpg" alt="Wednesday lunch specials, 10 AM to 2 PM: The Nick chicken Milanese sandwich, The Lambo grilled shrimp, penne with zucchini, wraps and salads" loading="lazy" />
+    <img id="d4" role="tabpanel" src="./lunch/lunch-thursday.jpg" alt="Thursday lunch specials, 10 AM to 2 PM: chicken cutlet with burrata, rigatoni with broccoli rabe, chicken marsala, The Hillary, wraps and salads" loading="lazy" />
+    <img id="d5" role="tabpanel" src="./lunch/lunch-friday.jpg" alt="Friday lunch specials, 10 AM to 2 PM: buffalo chicken roll, breaded flounder, The Lambo, Hawaiian pizza, wraps and salads" loading="lazy" />
+    <p class="note">Pickup and delivery times may vary during busy hours. Please call if you need a more precise time.<br />Special prices shown are cash prices.</p>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll('.tabs button')];
+    const show = (d) => tabs.forEach((t) => {
+      const on = t.dataset.day === String(d);
+      t.setAttribute('aria-selected', on);
+      document.getElementById('d' + t.dataset.day).hidden = !on;
+      if (on) document.getElementById('d' + d).loading = 'eager';
+    });
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.day)));
+    const day = new Date().getDay();
+    show(day >= 1 && day <= 5 ? day : 1);
+    const today = tabs.find((t) => t.dataset.day === String(day));
+    if (today) today.insertAdjacentHTML('beforeend', ' <small>· today</small>');
+  </script>
+</body>
+</html>

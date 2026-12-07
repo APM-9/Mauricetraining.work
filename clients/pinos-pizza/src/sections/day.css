@@ -40,3 +40,4 @@
   .day__pills { gap: 6px; bottom: 20px; }
   .day__pills button { padding: 9px 10px; font-size: 12.5px; white-space: nowrap; }
 }
+.day__copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
