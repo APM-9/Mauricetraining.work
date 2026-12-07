@@ -9,6 +9,7 @@ function ready() {
   return Promise.all([
     document.fonts.ready,
     ...imgs.map((i) => i.decode().catch(() => {})),
+    document.querySelector('.bake')?.ready,
   ]);
 }
 

@@ -90,6 +90,11 @@ The opening screen pins while you scroll through 6.5 screen-heights, and one dra
 5. A cutter rolls through it four times, and the slices spread apart.
 6. A Pino's box closes over it, and the HOT! sticker lands.
 
+The pie is seen at an angle (flat things are drawn top-down and squashed by `K` in `bake.js`) with a
+thick crust edge and soft shadows. Its surfaces are lit textures in `public/img/tex/` (raw dough, baked
+crust, sauce, melted cheese), made by `python3 tools/textures.py` (needs numpy and Pillow); change the
+colors or noise there and re-run it.
+
 A caption at the bottom (bottom-left on desktop) shows the step. With reduced motion, nothing pins and the
 sliced pie is shown on the table. Step timings are the numbers in the timeline (`at.sauce` …); the pin
 length is `innerHeight * 6.5` in the `scrollTrigger` options.
