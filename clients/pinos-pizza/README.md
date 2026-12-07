@@ -55,7 +55,6 @@ with `python3 tools/art.py public/img && python3 tools/scenes.py public/img`). T
 
 | File | Used for | Shape |
 |---|---|---|
-| `hero-pizza.svg` | Hero: pizza on a peel, seen from above (cut-out, transparent background) | ~9:8 |
 | `cutter.svg` | Hero: the two draggable pizza cutters (one mirrored) | tall, transparent |
 | `shakers.svg`, `oil.svg` | Hero: chili flakes & parmesan, chili oil (cut-outs) | transparent |
 | `pizza-*.svg` | Menu cards and strip thumbnails (`pizza-sicilian`, `pizza-nona` are square pies) | 1:1 |
@@ -78,3 +77,19 @@ play the hero entrance, refresh ScrollTrigger.
   `menu.js`, `hours.js` (today's hours), `mural.js` (polaroid drop + drag), `closing.js` (ticket prints, giant name rises).
 - Reduced motion: no opening animation, no hero entrance, no parallax, no petals, no ticket printing,
   strips stop. Pinned sections still move with the scroll.
+
+## Home screen story (`src/motion/bake.js`)
+
+The opening screen pins while you scroll through 6.5 screen-heights, and one drawing (inline SVG, built in
+`bake.js`) plays out the pizza being made:
+
+1. A ladle pours sauce onto the dough, and it spreads.
+2. Mozzarella sprinkles on from a bowl.
+3. A peel slides it into the brick oven, where it bakes.
+4. It comes out onto a checkered tabletop, steaming, and basil drops on.
+5. A cutter rolls through it four times, and the slices spread apart.
+6. A Pino's box closes over it, and the HOT! sticker lands.
+
+A caption at the bottom (bottom-left on desktop) shows the step. With reduced motion, nothing pins and the
+sliced pie is shown on the table. Step timings are the numbers in the timeline (`at.sauce` …); the pin
+length is `innerHeight * 6.5` in the `scrollTrigger` options.

@@ -19,6 +19,7 @@ import { fit } from './motion/fit.js';
 import { buildStrips } from './motion/strips.js';
 import { runLoader } from './motion/loader.js';
 import { initHero, heroEntrance } from './motion/hero.js';
+import { initBake } from './motion/bake.js';
 import { initPetals } from './motion/petals.js';
 import { initDay } from './motion/day.js';
 import { initPanorama } from './motion/panorama.js';
@@ -38,6 +39,7 @@ async function start() {
   await document.fonts.ready;
   fit();
   initHero();
+  initBake();
   initDay();
   initPanorama();
   initMenu();

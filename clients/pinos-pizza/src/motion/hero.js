@@ -1,21 +1,11 @@
 // Hero: entrance after the opening, scroll parallax, and the draggable pizza cutters.
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reduced, finePointer } from './env.js';
 
 export function initHero() {
   const hero = document.querySelector('.hero');
   if (!reduced) {
-    hero.querySelectorAll('[data-speed]').forEach((el) => {
-      gsap.to(el, {
-        y: () => parseFloat(el.dataset.speed) * innerHeight,
-        rotation: parseFloat(el.dataset.spin || 0),
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-      });
-    });
-    gsap.to('.hero__name', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.set(['.hero__name span', '.cut', '.hero__tag', '.hero__seal', '.hero__bottom > *'], { autoAlpha: 0 });
+    gsap.set(['.hero__name span', '.bake', '.cut', '.hero__tag', '.hero__seal', '.hero__bottom > *'], { autoAlpha: 0 });
   }
   if (finePointer) hero.querySelectorAll('.drag-tool').forEach((t) => draggable(t, hero));
 }
@@ -24,7 +14,7 @@ export function heroEntrance() {
   if (reduced) return;
   const tl = gsap.timeline();
   tl.fromTo('.hero__name span', { autoAlpha: 0, yPercent: 70 }, { autoAlpha: 1, yPercent: 0, duration: .8, stagger: .07, ease: 'back.out(1.8)' })
-    .fromTo('.cut--peel', { autoAlpha: 0, y: -innerHeight * .7, rotation: -40 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 1.3, ease: 'elastic.out(1, .65)' }, .15)
+    .fromTo('.bake', { autoAlpha: 0, y: -innerHeight * .7, rotation: -40 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 1.3, ease: 'elastic.out(1, .65)' }, .15)
     .fromTo('.cut--shakers', { autoAlpha: 0, x: -innerWidth * .4 }, { autoAlpha: 1, x: 0, duration: .9, ease: 'power3.out' }, .45)
     .fromTo('.cut--oil', { autoAlpha: 0, x: innerWidth * .3 }, { autoAlpha: 1, x: 0, duration: .9, ease: 'power3.out' }, .5)
     .fromTo('.cut--cutter-r', { autoAlpha: 0, x: innerWidth * .3, y: -80 }, { autoAlpha: 1, x: 0, y: 0, duration: .9, ease: 'power3.out' }, .55)

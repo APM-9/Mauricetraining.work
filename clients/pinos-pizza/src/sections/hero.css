@@ -27,7 +27,6 @@
 
 .hero__food { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .cut { position: absolute; filter: drop-shadow(14px 22px 0 rgba(26, 22, 20, .28)); user-select: none; -webkit-user-drag: none; }
-.cut--peel { width: min(46vw, 760px); left: 50%; top: calc(var(--nav-h) + 3vh + 11vw); margin-left: calc(min(46vw, 760px) * -.5); rotate: -7deg; }
 .cut--shakers { width: min(15vw, 240px); left: 14%; top: 64%; rotate: 8deg; }
 .cut--oil { width: min(6.5vw, 105px); left: 63%; top: 57%; rotate: 12deg; }
 .cut--cutter { width: min(6.5vw, 105px); pointer-events: auto; cursor: grab; touch-action: none; }
@@ -63,7 +62,6 @@
   .hero { min-height: 680px; }
   .hero__frame { display: none; }
   .hero__name { top: calc(var(--nav-h) + 4vh); }
-  .cut--peel { width: 88vw; margin-left: -44vw; top: calc(var(--nav-h) + 4vh + 16vw); }
   .cut--shakers { width: 30vw; left: 2%; top: 62%; }
   .cut--oil { width: 12vw; left: 82%; top: 58%; }
   .cut--cutter { width: 12vw; }
@@ -78,3 +76,29 @@
   .hero__status { flex-wrap: wrap; gap: 12px; }
 }
 .status.is-closed .status__dot { background: var(--dough); opacity: .55; animation: none; box-shadow: none; }
+
+/* Scroll story stage (src/motion/bake.js) */
+.bake {
+  --s: min(calc(100svh - var(--nav-h) - 16px), 62vw);
+  position: absolute; z-index: 4; left: 50%; top: calc(var(--nav-h) + 8px);
+  width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2); pointer-events: none;
+}
+.bake__svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(12px 18px 0 rgba(26, 22, 20, .22)); }
+.bake__cap {
+  position: absolute; z-index: 6; left: calc(var(--frame) + 20px); bottom: 40px;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 8px;
+  padding: 12px 20px 12px 14px; background: var(--char); color: var(--dough);
+  border: 2.5px solid var(--char); border-radius: 16px; box-shadow: 5px 5px 0 rgba(26, 22, 20, .35);
+  visibility: hidden; opacity: 0; overflow: hidden;
+}
+.bake__num { grid-row: span 2; font: 400 40px/1 var(--display); color: var(--crust); }
+.bake__txt { font: 400 20px/1.1 var(--display); display: inline-block; }
+.bake__dots { display: flex; gap: 6px; }
+.bake__dots i { width: 18px; height: 5px; border-radius: 3px; background: var(--dough); opacity: .25; transition: opacity .2s; }
+.bake__dots i.is-on { opacity: 1; background: var(--crust); }
+@media (max-width: 760px) {
+  .bake { --s: 96vw; top: calc(var(--nav-h) + 4vh + 17vw); }
+  .bake__cap { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: auto; top: calc(var(--nav-h) + 4vh + 17vw + 96vw + 14px); }
+  .bake__num { font-size: 32px; }
+  .bake__txt { font-size: 17px; }
+}
