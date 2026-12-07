@@ -8,6 +8,7 @@ import './sections/strips.css';
 import './sections/day.css';
 import './sections/pano.css';
 import './sections/menu.css';
+import './sections/cater.css';
 import './sections/wall.css';
 import './sections/closing.css';
 
@@ -25,6 +26,7 @@ import { initMenu } from './motion/menu.js';
 import { initMural } from './motion/mural.js';
 import { initClosing } from './motion/closing.js';
 import { initHours } from './motion/hours.js';
+import { initCatering } from './motion/catering.js';
 
 gsap.registerPlugin(ScrollTrigger);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -39,6 +41,7 @@ async function start() {
   initDay();
   initPanorama();
   initMenu();
+  initCatering();
   initMural();
   initClosing();
   initPetals();

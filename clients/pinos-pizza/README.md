@@ -1,6 +1,6 @@
-# Pino's Pizzeria & Restaurant — landing page
+# Pino's Pizza & Restaurant — landing page
 
-A one-page site for Pino's Pizzeria & Restaurant (280 Woodbridge Ave, Woodbridge, NJ) in a retro pop-poster style: flat colors that change per section, heavy
+A one-page site for Pino's Pizza & Restaurant (est. 1995, 280 Woodbridge Ave, Woodbridge, NJ) in a retro pop-poster style: flat colors that change per section, heavy
 titles with a hard offset shadow, food art cut out on top, and the restaurant's day told in hours.
 Built from the "Shari" restaurant template, re-themed for pizza.
 
@@ -15,8 +15,12 @@ npm run preview   # serve the built dist/ locally
 
 ## Content
 
-Business details come from Pino's printed menu (2026): address, phone, fax, hours, prices, and the
-"30th anniversary" line. The full menu page (`public/menu.html`) shows the two menu images in `public/menu/`.
+Business details come from Pino's printed menu, catering menu (11/2026) and current website: address, phone,
+fax, hours, prices, "Est. 1995", the owner Mark, the Monday lunch specials, the party packages and the three
+customer quotes on the pizza wall (John, Michelle, Tony, as published on their site).
+
+- `public/menu.html` shows the printed menu (`public/menu/`).
+- `public/catering.html` shows the catering menu (`public/catering/`).
 
 | What | Where to edit |
 |---|---|
@@ -25,11 +29,15 @@ Business details come from Pino's printed menu (2026): address, phone, fax, hour
 | Day-in-hours text (10 AM / 12 PM / 6 PM / 10 PM) | "A day at Pino's" in `index.html` |
 | Phone / address | Nav button, hero button, day text, ticket (`index.html`), `public/menu.html` |
 | Full menu | Replace `public/menu/pinos-menu-1.jpg` and `-2.jpg` when the printed menu changes |
+| Catering section (packages, tray sizes, sub and platter prices) | "Catering" in `index.html` |
+| Catering menu | Replace `public/catering/pinos-catering-1…5.jpg` |
+| Lunch specials (12 PM text) | "A day at Pino's" in `index.html`. Only Monday's sheet was available |
 
 ### Still to confirm with Pino's
 
-- **Online ordering link.** Every "Call to order" button dials (732) 634-9304. If they use online ordering
-  or DoorDash / Uber Eats / Grubhub, point those buttons at it.
+- **Online ordering link.** Their current site (built on bringDat) has "Order Lunch Specials Online". Every
+  "Call to order" button dials (732) 634-9304 until we have that ordering link.
+- **Lunch specials for Tuesday–Friday**, if they want more than Monday's examples on the page.
 - **Facebook page URL.** The wall captions say "tag Pino's on Facebook". Link to the page once you have its address.
 - **Hours on the printed menu are small print.** They were read as Mon 10–8:30, Tue–Thu 10–10, Fri 10–11,
   Sat 11–11, Sun 12–10. Double-check them with the owner.

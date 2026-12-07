@@ -1,0 +1,28 @@
+.cater { position: relative; z-index: 2; background: var(--dough); color: var(--char); padding: 110px calc(var(--frame) + 24px) 100px; }
+.cater__head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 8px 40px; margin-bottom: 50px; }
+.cater__kicker { grid-column: 1 / -1; font: 700 14px/1 var(--body); letter-spacing: .25em; text-transform: uppercase; color: var(--basil); }
+.cater__title { font-size: clamp(64px, 10vw, 170px); color: var(--tomato); text-shadow: var(--hard); }
+.cater__lede { max-width: 440px; font-weight: 500; font-size: 17px; padding-bottom: 12px; }
+.cater__packs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.pack {
+  position: relative; background: #fff; padding: 26px 24px 34px; border: 2.5px solid var(--char); border-radius: 18px;
+  box-shadow: 7px 7px 0 var(--char);
+}
+.pack:nth-child(1) { rotate: -2deg; } .pack:nth-child(2) { rotate: 1.5deg; background: var(--crust); } .pack:nth-child(3) { rotate: -1deg; }
+.pack__no { font: 400 30px/1 var(--display); }
+.pack__people { font-weight: 700; margin: 6px 0 14px; padding-bottom: 12px; border-bottom: 2px dashed var(--char); }
+.pack ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 15.5px; }
+.pack__off {
+  position: absolute; top: -22px; right: -16px; width: 88px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 8px;
+  background: var(--tomato); color: var(--dough); font: 400 16px/1.05 var(--display); border: 2.5px solid var(--char); rotate: 12deg;
+}
+.cater__facts { list-style: none; margin: 46px 0 34px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cater__facts li { padding: 9px 16px; border-radius: 999px; border: 2.5px solid var(--char); font-weight: 700; font-size: 15px; background: var(--dough); }
+.cater__facts li:last-child { background: var(--basil); }
+.cater__ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 900px) {
+  .cater { padding: 90px 18px 80px; }
+  .cater__head { grid-template-columns: 1fr; }
+  .cater__packs { grid-template-columns: 1fr; gap: 30px; }
+  .cater__ctas .btn { white-space: normal; }
+}
