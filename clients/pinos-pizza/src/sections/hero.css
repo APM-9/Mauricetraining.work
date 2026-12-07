@@ -102,3 +102,4 @@
   .bake__num { font-size: 32px; }
   .bake__txt { font-size: 17px; }
 }
+.hero__badges { position: absolute; inset: 0; z-index: 6; pointer-events: none; }

@@ -36,6 +36,18 @@ function rng(seed) {
 const rand = rng(1995);
 const between = (a, b) => a + rand() * (b - a);
 const inDisc = (r) => { const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * r; return [Math.cos(a) * d, Math.sin(a) * d]; };
+// wobbly closed blob around the origin (the edge of the spreading sauce)
+function blob(r, wobble, n = 16) {
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2, k = r * (1 + between(-wobble, wobble));
+    return [Math.cos(a) * k, Math.sin(a) * k];
+  });
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const f = (v) => v.map((n) => n.toFixed(1)).join(' ');
+  let d = `M${f(mid(pts[n - 1], pts[0]))}`;
+  pts.forEach((p, i) => { d += ` Q${f(p)} ${f(mid(p, pts[(i + 1) % n]))}`; });
+  return d + 'Z';
+}
 const img = (name, extra = '') => `<image href="./img/tex/${name}.webp" x="-320" y="-320" width="640" height="640" ${extra}/>`;
 // side wall of a disc of radius r and thickness t (plan units): the band below its front half
 const side = (r, t) => `M${-r} 0 L${-r} ${t} A${r} ${r} 0 0 0 ${r} ${t} L${r} 0 A${r} ${r} 0 0 1 ${-r} 0Z`;
@@ -66,9 +78,10 @@ function pieSVG() {
         <path d="${side(R - 2, TP)}" fill="url(#bk-side-baked)"/>
         ${img('crust')}
       </g>
-      <g class="bk-sauce" transform="rotate(-120) scale(0.001)">${img('sauce')}</g>
+      <g class="bk-sauce" clip-path="url(#bk-sauce-clip)">${img('sauce')}</g>
       <g class="bk-shreds">${shreds}</g>
       <g class="bk-melt" opacity="0">${img('cheese')}</g>
+      <circle class="bk-fire" r="${R + 4}" fill="url(#bk-firelight)" opacity="0"/>
       <g class="bk-basil">${basil}</g>
       <g class="bk-cuts">${cuts}</g>
     </g>`;
@@ -112,6 +125,9 @@ function defs(w) {
     ${lin('bk-card', [[0, '#E8BE82'], [1, '#C68E4E']], 0, 1)}
     ${lin('bk-card-face', [[0, '#D9A45E'], [1, '#A9733A']], 0, 1)}
     ${lin('bk-card-in', [[0, '#9A6532'], [1, '#C38C52']], 0, 1)}
+    <clipPath id="bk-sauce-clip"><path class="bk-sauce-mask" transform="rotate(-120) scale(0.001)" d="${blob(268, .06)}"/></clipPath>
+    ${rad('bk-firelight', [[0, '#FF9A3C', .15], [.7, '#FF7A2A', .45], [1, '#FF5A1A', .7]], .5, .8, .8)}
+    ${lin('bk-log', [[0, '#7A4524'], [.5, '#5A3018'], [1, '#2E180C']], 0, 1)}
     <filter id="bk-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
     ${w.defs}
   </defs>`;
@@ -150,6 +166,13 @@ function stageSVG() {
     <g class="bk-oven-back">
       <path d="${arch}Z" fill="url(#bk-glow)"/>
       <ellipse cx="500" cy="880" rx="240" ry="34" fill="#3A1A10" opacity=".7"/>
+      <g class="bk-logs">
+        <rect x="560" y="842" width="150" height="30" rx="15" fill="url(#bk-log)" transform="rotate(-8 635 857)"/>
+        <rect x="590" y="862" width="140" height="28" rx="14" fill="url(#bk-log)" transform="rotate(6 660 876)"/>
+        <ellipse cx="712" cy="848" rx="9" ry="14" fill="#C98A52"/>
+        <ellipse cx="728" cy="879" rx="8" ry="13" fill="#C98A52"/>
+        ${Array.from({ length: 14 }, () => `<circle class="bk-ember" cx="${between(560, 740).toFixed(0)}" cy="${between(870, 896).toFixed(0)}" r="${between(2.5, 6).toFixed(1)}" fill="${rand() < .5 ? '#FFB13A' : '#FF6A1A'}"/>`).join('')}
+      </g>
       <g class="bk-flames" transform="translate(330 900) scale(1 1)">
         <path d="M0 0 C-40 -10 -36 -70 4 -120 C10 -70 46 -40 40 0Z" fill="#F36B21" opacity=".9"/>
         <path d="M60 0 C30 -10 34 -60 62 -96 C70 -56 96 -36 92 0Z" fill="#FFC24A" opacity=".9"/>
@@ -303,12 +326,10 @@ export function initBake() {
   const at = {};
 
   // 0 — clear the poster clutter off the counter
-  tl.fromTo('.cut--shakers', { x: 0, autoAlpha: 1 }, { x: () => -innerWidth * .6, autoAlpha: 0, duration: .7, immediateRender: false }, .05)
-    .fromTo('.cut--oil', { x: 0, autoAlpha: 1 }, { x: () => innerWidth * .6, autoAlpha: 0, duration: .7, immediateRender: false }, .05)
-    .fromTo('.cut--cutter-r', { y: 0, autoAlpha: 1 }, { y: () => -innerHeight, autoAlpha: 0, duration: .7, immediateRender: false }, .1)
-    .fromTo('.cut--cutter-l', { y: 0, autoAlpha: 1 }, { y: () => -innerHeight, autoAlpha: 0, duration: .7, immediateRender: false }, .1)
-    .fromTo(['.hero__tag', '.hero__seal'], { scale: 1, autoAlpha: 1 }, { scale: 0, autoAlpha: 0, duration: .45, immediateRender: false }, .05)
-    .fromTo('.hero__bottom > *', { y: 0, autoAlpha: 1 }, { y: 30, autoAlpha: 0, duration: .45, immediateRender: false }, .05)
+  // (these move the wrappers; the opening entrance animates the items inside them, so the two never fight)
+  tl.fromTo('.hero__food', { y: 0, autoAlpha: 1 }, { y: () => -innerHeight * .35, autoAlpha: 0, duration: .6, immediateRender: false }, .05)
+    .fromTo('.hero__badges', { scale: 1, autoAlpha: 1 }, { scale: .6, autoAlpha: 0, duration: .45, immediateRender: false }, .05)
+    .fromTo('.hero__bottom', { y: 0, autoAlpha: 1 }, { y: 30, autoAlpha: 0, duration: .45, immediateRender: false }, .05)
     .fromTo(cap, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .4, immediateRender: false }, .4);
 
   // 1 — ladle of sauce
@@ -316,21 +337,29 @@ export function initBake() {
   tl.to('.bk-ladle', { x: 0, y: 0, duration: .7, ease: 'power3.out' }, .45)
     .to('.bk-ladle-tilt', { attr: { transform: 'rotate(-50)' }, duration: .45 }, 1.1)
     .to('.bk-stream', { strokeDashoffset: 0, duration: .35, ease: 'none' }, 1.4)
-    .to('.bk-ladle-sauce', { attr: { transform: 'translate(-40 6) scale(.25 .4) translate(40 -6)' }, duration: 1.1, ease: 'none' }, 1.45)
-    .to('.bk-sauce', { attr: { transform: 'rotate(0) scale(1)' }, duration: 1.2, ease: 'power1.out' }, 1.6);
+    .to('.bk-ladle-sauce', { attr: { transform: 'translate(-40 6) scale(.25 .4) translate(40 -6)' }, duration: .6, ease: 'none' }, 1.45)
+    .to('.bk-sauce-mask', { attr: { transform: 'rotate(-90) scale(.3)' }, duration: .55, ease: 'power1.out' }, 1.5);
   qa('.bk-drops path').forEach((d, i) => {
-    const t = 1.55 + i * .17;
+    const t = 1.5 + i * .08;
     tl.set(d, { opacity: 1 }, t)
       .fromTo(d, { x: 584, y: 330, scale: .6 }, { x: 505 + between(-60, 40), y: 600 + between(-25, 25), scale: 1.1, duration: .32, ease: 'power2.in', immediateRender: false }, t)
       .to(d, { opacity: 0, duration: .06 }, t + .32);
   });
-  tl.to('.bk-stream', { strokeDashoffset: -300, duration: .3, ease: 'none' }, 2.6)
-    .to('.bk-ladle-tilt', { attr: { transform: 'rotate(0)' }, duration: .3 }, 2.7)
-    .to('.bk-ladle', { x: 560, y: -640, duration: .55, ease: 'power3.in' }, 2.85);
+  tl.to('.bk-stream', { strokeDashoffset: -300, duration: .25, ease: 'none' }, 1.95)
+    .to('.bk-ladle-tilt', { attr: { transform: 'rotate(0)' }, duration: .25 }, 2.0)
+    // the back of the ladle drops onto the pool and spreads it out in widening circles
+    .to('.bk-ladle', { x: -135, y: 330, duration: .25, ease: 'power2.inOut' }, 2.2);
+  const turns = 10;
+  for (let k = 1; k <= turns; k++) {
+    const a = (k / turns) * Math.PI * 3.2, rr = 20 + (k / turns) * 150;
+    tl.to('.bk-ladle', { x: -135 + Math.cos(a) * rr, y: 330 + Math.sin(a) * rr * K, duration: .07, ease: 'none' }, 2.45 + (k - 1) * .07);
+  }
+  tl.to('.bk-sauce-mask', { attr: { transform: 'rotate(0) scale(1)' }, duration: turns * .07, ease: 'power1.out' }, 2.45)
+    .to('.bk-ladle', { x: 560, y: -640, duration: .5, ease: 'power3.in' }, 3.18);
 
   // 2 — cheese from the bowl (shreds fly in plan coordinates, from above the bowl's lip)
-  at.cheese = 3.3;
-  tl.to('.bk-bowl', { x: 0, y: 0, duration: .55, ease: 'power3.out' }, 3.3)
+  at.cheese = 3.35;
+  tl.to('.bk-bowl', { x: 0, y: 0, duration: .55, ease: 'power3.out' }, 3.35)
     .to('.bk-bowl-tilt', { attr: { transform: 'rotate(38)' }, duration: .35 }, 3.8);
   qa('.bk-shred').forEach((s, i) => {
     const t = 3.95 + (i / 150) * 1.05;
@@ -349,6 +378,9 @@ export function initBake() {
     .to(['.bk-oven-back', '.bk-oven-front'], { y: 0, duration: .7, ease: 'power3.out' }, 5.85)
     .to('.bk-carrier', { attr: { transform: 'translate(0 300) scale(.66 .5)' }, duration: .7 }, 6.45)
     .to('.bk-flames', { attr: { transform: 'translate(330 900) scale(1 1.3)' }, duration: .1, repeat: 9, yoyo: true, ease: 'sine.inOut' }, 6.9)
+    .to('.bk-fire', { opacity: 1, duration: .4 }, 6.7)
+    .to('.bk-fire', { opacity: .6, duration: .12, repeat: 7, yoyo: true, ease: 'sine.inOut' }, 7.1)
+    .to('.bk-ember', { opacity: .35, duration: .15, stagger: { each: .02, repeat: 5, yoyo: true } }, 6.9)
     .to('.bk-melt', { opacity: 1, duration: .8 }, 7.0)
     .to('.bk-shreds', { opacity: 0, duration: .8 }, 7.0)
     .to('.bk-baked', { opacity: 1, duration: .8 }, 7.0);
@@ -356,6 +388,7 @@ export function initBake() {
   // 4 — out of the oven, onto the table
   at.out = 8.0;
   tl.to('.bk-carrier', { attr: { transform: 'translate(0 0) scale(1 1)' }, duration: .7, ease: 'power3.out' }, 8.0)
+    .to('.bk-fire', { opacity: 0, duration: .5 }, 8.1)
     .to('.bk-table', { opacity: 1, duration: .4 }, 8.55)
     .to(['.bk-oven-back', '.bk-oven-front'], { y: 3200, duration: .6, ease: 'power3.in' }, 8.55)
     .to('.bk-peel', { attr: { transform: 'translate(260 2900) rotate(14)' }, duration: .6, ease: 'power3.in' }, 9.0)
@@ -396,7 +429,7 @@ export function initBake() {
     .fromTo('.bk-stamp', { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.5)', immediateRender: false }, 14.6)
     .fromTo('.bk-steam', { opacity: 0, y: -40 }, { opacity: .9, y: -170, duration: .5, immediateRender: false }, 14.6)
     .to(cap, { autoAlpha: 0, y: 20, duration: .3 }, 14.7)
-    .fromTo('.hero__bottom > *', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, immediateRender: false }, 14.8)
+    .fromTo('.hero__bottom', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, immediateRender: false }, 14.8)
     .to({}, { duration: .5 }, 15.2); // a short hold on the closed box before the page moves on
 
   // step caption follows the timeline
@@ -423,7 +456,7 @@ export function initBake() {
     // No pinning and no scrubbing: show the finished, sliced pie on the table.
     tl.seek(12.45);
     gsap.set('.bk-cutter', { opacity: 0 });
-    gsap.set(['.hero__bottom > *', '.hero__tag', '.hero__seal', '.cut'], { clearProps: 'transform,opacity,visibility' });
+    gsap.set(['.hero__bottom', '.hero__badges', '.hero__food'], { clearProps: 'transform,opacity,visibility' });
     cap.hidden = true;
   }
   return tl;
