@@ -68,7 +68,44 @@ def neon():
     b += f'<text x="300" y="360" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="120" fill="none" stroke="#FF5A3C" stroke-width="8" style="filter:drop-shadow(0 0 18px #FF5A3C)">PIZZA</text>'
     b += f'<text x="300" y="520" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="100" fill="none" stroke="#7DE07A" stroke-width="7" style="filter:drop-shadow(0 0 18px #7DE07A)">OPEN</text>'
     return b
-for n, f in [("day-dough-1", dough), ("day-dough-2", flour), ("day-sauce-1", tomatoes), ("day-sauce-2", pot),
+def sub():
+    b = check(W, H, "#F7EEDB", "#3E9B34", 75, .9)
+    b += f'<g transform="rotate(-12 300 400)"><rect x="40" y="300" width="520" height="200" rx="90" fill="#D99A4E" stroke="{CH}" stroke-width="10"/>'
+    b += f'<path d="M60 390 q60 -40 120 0 t120 0 t120 0 t120 0" fill="none" stroke="#3E9B34" stroke-width="22" stroke-linecap="round"/>'
+    b += f'<path d="M60 410 h480" stroke="#C4241D" stroke-width="26" stroke-linecap="round"/><path d="M70 432 h460" stroke="#F2C94C" stroke-width="16" stroke-linecap="round"/>'
+    b += f'<path d="M50 400 q250 -170 500 0" fill="#E7A24E" stroke="{CH}" stroke-width="10"/>'
+    for x in (160, 260, 360, 460):
+        b += f'<path d="M{x-22} 352 l44 -20" stroke="#B87A3C" stroke-width="7" stroke-linecap="round"/>'
+    return b + '</g>'
+def soda():
+    b = f'<rect width="{W}" height="{H}" fill="#E8D7B2"/>'
+    b += f'<path d="M170 230 h260 l-30 470 h-200z" fill="#C4241D" stroke="{CH}" stroke-width="10"/><rect x="150" y="190" width="300" height="50" rx="14" fill="#F7EEDB" stroke="{CH}" stroke-width="9"/>'
+    b += f'<rect x="320" y="60" width="26" height="150" rx="10" fill="#F7EEDB" stroke="{CH}" stroke-width="7" transform="rotate(12 333 200)"/><path d="M190 420 h220" stroke="#F7EEDB" stroke-width="22"/>'
+    return b
+def pasta():
+    b = f'<rect width="{W}" height="{H}" fill="#2B3F73"/>'
+    b += f'<circle cx="300" cy="400" r="250" fill="#F7EEDB" stroke="{CH}" stroke-width="10"/><circle cx="300" cy="400" r="190" fill="none" stroke="#D8CBAE" stroke-width="6"/>'
+    for k in range(16):
+        a = r.uniform(0, 6.28); rr = r.uniform(30, 140)
+        x, y = 300 + rr * math.cos(a), 400 + rr * math.sin(a)
+        b += f'<path d="M{x-50:.0f} {y:.0f} q25 -30 50 0 t50 0" fill="none" stroke="#F2C94C" stroke-width="12" stroke-linecap="round"/>'
+    b += f'<path d="{"M210 380 q90 -70 180 0 q-20 90 -90 80 q-80 0 -90 -80z"}" fill="#C8321E" opacity=".85"/>'
+    for (x, y) in [(260, 360), (340, 370), (300, 420)]:
+        b += f'<circle cx="{x}" cy="{y}" r="26" fill="#7A3B22" stroke="{CH}" stroke-width="5"/>'
+    b += f'<path d="M280 330 q20 -20 40 0 q-20 20 -40 0z" fill="#3E9B34" stroke="{CH}" stroke-width="3"/>'
+    return b
+def salad():
+    b = check(W, H, "#F7EEDB", "#C4241D", 75, .9)
+    b += f'<path d="M70 360 h460 q0 230 -230 230 q-230 0 -230 -230z" fill="#F7EEDB" stroke="{CH}" stroke-width="10"/>'
+    for k in range(22):
+        x, y = r.uniform(110, 490), r.uniform(250, 380)
+        b += f'<path d="M{x-34:.0f} {y:.0f} q34 -40 68 0 q-34 30 -68 0z" fill="{r.choice(["#3E9B34", "#6BAA3A", "#2E7D2A"])}" stroke="{CH}" stroke-width="3"/>'
+    for (x, y) in [(200, 300), (320, 280), (420, 320), (260, 340)]:
+        b += f'<circle cx="{x}" cy="{y}" r="22" fill="#D8301F" stroke="{CH}" stroke-width="4"/>'
+    for (x, y) in [(360, 330), (160, 340)]:
+        b += f'<circle cx="{x}" cy="{y}" r="13" fill="none" stroke="{CH}" stroke-width="8"/>'
+    return b
+for n, f in [("day-lunch-1", sub), ("day-lunch-2", soda), ("day-dinner-1", pasta), ("day-dinner-2", salad),
              ("day-open-1", slice_), ("day-open-2", storefront), ("day-late-1", box), ("day-late-2", neon)]:
     save(n + ".svg", f(), W, H)
 
@@ -105,7 +142,7 @@ save("panorama.svg", p, PW, PH)
 
 # wall "customer" photos: pizzas on different tables
 tables = [("#F7EEDB", "#C4241D"), ("#2B3F73", "#3A5293"), ("#E8D7B2", "#D2BC8C"), ("#F7EEDB", "#3E9B34"), ("#5A3A22", "#6B4A33"), ("#1A1614", "#2A2522")]
-pz = ["pizza-pepperoni", "pizza-margherita", "pizza-supreme", "pizza-cheese", "pizza-white", "pizza-veggie"]
+pz = ["pizza-pepperoni", "pizza-nona", "pizza-supreme", "pizza-cheese", "pizza-white", "pizza-vodka"]
 for i, ((c1, c2), z) in enumerate(zip(tables, pz)):
     rot = [-12, 8, -4, 15, -9, 5][i]
     b = check(600, 600, c1, c2, 50, .9) + f'<g transform="rotate({rot} 300 300)"><svg x="40" y="60" width="520" height="520" viewBox="0 0 600 600">{inner(z + ".svg")}</svg></g>'

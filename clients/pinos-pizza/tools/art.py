@@ -41,7 +41,7 @@ def pizza(name, seed, kind, bg=None, size=600):
     for _ in range(26):  # char spots on crust
         a = rnd.uniform(0, 2*math.pi); r = rnd.uniform(246, 266)
         s.append(f'<ellipse cx="{300+r*math.cos(a):.1f}" cy="{300+r*math.sin(a):.1f}" rx="{rnd.uniform(5,12):.1f}" ry="{rnd.uniform(3,7):.1f}" transform="rotate({math.degrees(a)+90:.0f} {300+r*math.cos(a):.1f} {300+r*math.sin(a):.1f})" fill="#8A4A1C" opacity=".75"/>')
-    sauce = "#F3E6C8" if kind == "white" else "#C8321E"
+    sauce = {"white": "#F3E6C8", "vodka": "#E2795A"}.get(kind, "#C8321E")
     s.append(f'<path d="{blob(300,300,232,36,rnd,0.03)}" fill="{sauce}" stroke="{CH}" stroke-width="5"/>')
     cheese = "#FBE3A0" if kind != "white" else "#FFF6DD"
     if kind == "margherita":
@@ -68,8 +68,11 @@ def pizza(name, seed, kind, bg=None, size=600):
     if kind == "veggie":
         for (x, y) in spread(rnd, 8, 180, 50):
             tops.append(f'<path d="M{x-16:.1f},{y:.1f} a16,16 0 0 1 32,0" fill="none" stroke="#C04A8A" stroke-width="7" stroke-linecap="round"/>')
-    if kind in ("margherita", "white", "pepperoni"):
-        n = {"margherita": 7, "white": 6, "pepperoni": 4}[kind]
+    if kind == "vodka":
+        for (x, y) in spread(rnd, 8, 170, 80):
+            tops.append(f'<path d="{blob(x,y,rnd.uniform(30,40),9,rnd,0.22)}" fill="#FFF7E6" stroke="{CH}" stroke-width="4"/>')
+    if kind in ("margherita", "white", "pepperoni", "vodka"):
+        n = {"margherita": 7, "white": 6, "pepperoni": 4, "vodka": 6}[kind]
         for (x, y) in spread(rnd, n, 175, 70):
             a = rnd.uniform(0, 360)
             tops.append(f'<g transform="rotate({a:.0f} {x:.1f} {y:.1f})"><path d="M{x-30:.1f},{y:.1f} Q{x:.1f},{y-22:.1f} {x+30:.1f},{y:.1f} Q{x:.1f},{y+22:.1f} {x-30:.1f},{y:.1f}Z" fill="#3E9B34" stroke="{CH}" stroke-width="3.5"/><path d="M{x-24:.1f},{y:.1f} H{x+24:.1f}" stroke="#2A6E24" stroke-width="2.5"/></g>')
@@ -94,14 +97,14 @@ def pizza(name, seed, kind, bg=None, size=600):
 
 def peel():
     rnd = random.Random(7)
-    s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780">']
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780"><defs><clipPath id="pc"><circle cx="420" cy="380" r="340"/></clipPath></defs>']
     s.append(f'<rect x="560" y="430" width="300" height="72" rx="30" transform="rotate(32 560 430)" fill="#B87A3C" stroke="{CH}" stroke-width="10"/>')
     s.append(f'<circle cx="420" cy="380" r="345" fill="#C98C4A" stroke="{CH}" stroke-width="10"/>')
     for i in range(9):
         y = 90 + i*68
-        s.append(f'<path d="M{110+rnd.uniform(0,40):.0f},{y} q300,{rnd.uniform(-14,14):.0f} 620,0" stroke="#A86F35" stroke-width="4" fill="none" opacity=".7"/>')
+        s.append(f'<path clip-path="url(#pc)" d="M{110+rnd.uniform(0,40):.0f},{y} q300,{rnd.uniform(-14,14):.0f} 620,0" stroke="#A86F35" stroke-width="4" fill="none" opacity=".7"/>')
     s.append(f'<circle cx="420" cy="380" r="345" fill="none" stroke="{CH}" stroke-width="10"/>')
-    s.append('<image href="pizza-pepperoni.svg" x="120" y="80" width="600" height="600"/>')
+    s.append('')
     s.append('</svg>')
     # inline pizza instead of <image> so it works as <img>
     pz = open(os.path.join(OUT, "pizza-pepperoni.svg")).read()
@@ -158,8 +161,43 @@ def stone():
 </svg>'''
     open(os.path.join(OUT, "pizza-stone.svg"), "w").write(s)
 
-kinds = [("pepperoni", 11), ("cheese", 12), ("margherita", 13), ("supreme", 14), ("veggie", 15), ("white", 16)]
+def square(name, seed, kind, thick=True):
+    rnd = random.Random(seed)
+    s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">']
+    s.append('<defs><linearGradient id="sq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>')
+    m = 46 if thick else 40
+    s.append(f'<rect x="{m}" y="{m}" width="{600-2*m}" height="{600-2*m}" rx="34" fill="#E7A24E" stroke="{CH}" stroke-width="10"/>')
+    for _ in range(30):
+        x, y = rnd.uniform(m+8, 600-m-8), rnd.choice([rnd.uniform(m+6, m+22), rnd.uniform(600-m-22, 600-m-6)])
+        if rnd.random() < .5: x, y = y, x
+        s.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rnd.uniform(5,11):.0f}" ry="{rnd.uniform(3,6):.0f}" fill="#8A4A1C" opacity=".7"/>')
+    i = m + (32 if thick else 22)
+    if kind == "nona":
+        s.append(f'<rect x="{i}" y="{i}" width="{600-2*i}" height="{600-2*i}" rx="18" fill="#C8321E" stroke="{CH}" stroke-width="5"/>')
+        for (x, y) in [(170,170),(330,150),(440,250),(230,320),(400,420),(170,450),(300,470)]:
+            s.append(f'<path d="{blob(x,y,rnd.uniform(34,44),10,rnd,0.22)}" fill="#FFF7E6" stroke="{CH}" stroke-width="4"/>')
+        for _ in range(9):
+            x, y, a = rnd.uniform(i+30, 600-i-30), rnd.uniform(i+30, 600-i-30), rnd.uniform(0, 360)
+            s.append(f'<g transform="rotate({a:.0f} {x:.0f} {y:.0f})"><path d="M{x-26:.0f},{y:.0f} Q{x:.0f},{y-19:.0f} {x+26:.0f},{y:.0f} Q{x:.0f},{y+19:.0f} {x-26:.0f},{y:.0f}Z" fill="#3E9B34" stroke="{CH}" stroke-width="3.5"/></g>')
+        for _ in range(60):
+            s.append(f'<circle cx="{rnd.uniform(i,600-i):.0f}" cy="{rnd.uniform(i,600-i):.0f}" r="2.2" fill="#FFF3D6" opacity=".9"/>')
+    else:
+        s.append(f'<rect x="{i}" y="{i}" width="{600-2*i}" height="{600-2*i}" rx="18" fill="#C8321E" stroke="{CH}" stroke-width="5"/>')
+        s.append(f'<rect x="{i+10}" y="{i+10}" width="{600-2*i-20}" height="{600-2*i-20}" rx="40" fill="#FBE3A0"/>')
+        for _ in range(34):
+            s.append(f'<ellipse cx="{rnd.uniform(i+20,600-i-20):.0f}" cy="{rnd.uniform(i+20,600-i-20):.0f}" rx="{rnd.uniform(8,18):.0f}" ry="{rnd.uniform(5,11):.0f}" fill="#D9932F" opacity=".55"/>')
+    for _ in range(50):
+        s.append(f'<rect x="{rnd.uniform(i,600-i):.0f}" y="{rnd.uniform(i,600-i):.0f}" width="3" height="3" fill="#2E5A1C" opacity=".6"/>')
+    s.append(f'<rect x="{m}" y="{m}" width="{600-2*m}" height="{600-2*m}" rx="34" fill="url(#sq)"/>')
+    for k in (1, 2):
+        c = m + (600-2*m)*k/3
+        s.append(f'<line x1="{c:.0f}" y1="{m+8}" x2="{c:.0f}" y2="{600-m-8}" stroke="{CH}" stroke-width="3" opacity=".3"/><line x1="{m+8}" y1="{c:.0f}" x2="{600-m-8}" y2="{c:.0f}" stroke="{CH}" stroke-width="3" opacity=".3"/>')
+    s.append('</svg>')
+    open(os.path.join(OUT, name), "w").write("\n".join(s))
+
+kinds = [("pepperoni", 11), ("cheese", 12), ("supreme", 14), ("white", 16), ("vodka", 17)]
 for k, sd in kinds:
     pizza(f"pizza-{k}.svg", sd, k)
 peel(); cutter(); shakers(); oil(); stone()
+square("pizza-sicilian.svg", 21, "sicilian"); square("pizza-nona.svg", 22, "nona", thick=False)
 print("ok", sorted(os.listdir(OUT)))

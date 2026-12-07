@@ -15,7 +15,7 @@
 .card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; }
 .card h3 { font: 400 26px/1 var(--display); }
 .card__head b { font: 400 22px/1 var(--display); }
-.card__qty { font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 6px; opacity: .8; }
+.card__qty { font-weight: 700; font-size: 13px; margin: 6px 0 6px; opacity: .8; white-space: nowrap; }
 .card p { font-size: 15px; line-height: 1.4; }
 .card--dough { background: var(--dough); } .card--crust { background: var(--crust); }
 .card--basil { background: var(--basil); } .card--tomato { background: var(--tomato); color: var(--dough); }

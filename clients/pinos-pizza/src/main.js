@@ -24,12 +24,14 @@ import { initPanorama } from './motion/panorama.js';
 import { initMenu } from './motion/menu.js';
 import { initMural } from './motion/mural.js';
 import { initClosing } from './motion/closing.js';
+import { initHours } from './motion/hours.js';
 
 gsap.registerPlugin(ScrollTrigger);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 async function start() {
   buildStrips();
+  initHours();
   initSmooth();
   await document.fonts.ready;
   fit();

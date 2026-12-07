@@ -1,6 +1,6 @@
-# Pino's Pizza — landing page
+# Pino's Pizzeria & Restaurant — landing page
 
-A one-page site for Pino's Pizza in a retro pop-poster style: flat colors that change per section, heavy
+A one-page site for Pino's Pizzeria & Restaurant (280 Woodbridge Ave, Woodbridge, NJ) in a retro pop-poster style: flat colors that change per section, heavy
 titles with a hard offset shadow, food art cut out on top, and the restaurant's day told in hours.
 Built from the "Shari" restaurant template, re-themed for pizza.
 
@@ -13,27 +13,28 @@ npm run build     # outputs dist/ — upload that folder to any static host (Net
 npm run preview   # serve the built dist/ locally
 ```
 
-## Still to confirm with Pino's (placeholders)
+## Content
 
-Everything below is sample content. Replace it in `index.html` unless noted otherwise.
+Business details come from Pino's printed menu (2026): address, phone, fax, hours, prices, and the
+"30th anniversary" line. The full menu page (`public/menu.html`) shows the two menu images in `public/menu/`.
 
-| What | Where it appears | Current placeholder |
-|---|---|---|
-| Address | Ticket in the footer | 123 Main Street, Your City, ST 00000 |
-| Phone | Ticket links | (555) 010-0142 (fake number) |
-| Hours | Hero status line + ticket rows | Mon–Thu 11–10, Fri & Sat 11–11, Sun 12–9 |
-| Lunch deal | 12 PM copy + ticket | Slice + soda $5 |
-| Menu (6 cards) | Menu section | Pepperoni $18.99, Cheese $15.99, Margherita $17.99, Supreme $21.99, Veggie $19.99, White pie $18.99 |
-| Day-in-hours facts | "A day at Pino's" | 9 AM dough, 11 AM sauce, 12 PM doors open, 10 PM last slice |
-| Instagram handle | Wall captions, closing strip, ticket | @pinospizza |
-| Order / delivery links | Every "Order" button (`href="#order"`) | Point to the real online-ordering / DoorDash / Uber Eats URLs |
-| Full menu link | "See the full menu" (`href="#full-menu"`) | Point to a menu page or PDF |
-| Frame caption | Hero, right edge | "Your neighborhood pizzeria" → city/neighborhood |
-| Hero tag | Hero | "Dough made every morning" |
-| Logo | Nav pill (text "PINO'S") | Swap for the real logo if they have one |
+| What | Where to edit |
+|---|---|
+| Weekly hours | `src/motion/hours.js` (hero "Today, …" line and open/closed dot) **and** the ticket rows in `index.html` |
+| The 6 featured pies and prices | Menu cards in `index.html` |
+| Day-in-hours text (10 AM / 12 PM / 6 PM / 10 PM) | "A day at Pino's" in `index.html` |
+| Phone / address | Nav button, hero button, day text, ticket (`index.html`), `public/menu.html` |
+| Full menu | Replace `public/menu/pinos-menu-1.jpg` and `-2.jpg` when the printed menu changes |
 
-The pizza wall uses "Your photo here · tag @pinospizza" captions rather than invented customer reviews.
-Swap in real customer photos and quotes only with the customer's permission.
+### Still to confirm with Pino's
+
+- **Online ordering link.** Every "Call to order" button dials (732) 634-9304. If they use online ordering
+  or DoorDash / Uber Eats / Grubhub, point those buttons at it.
+- **Facebook page URL.** The wall captions say "tag Pino's on Facebook". Link to the page once you have its address.
+- **Hours on the printed menu are small print.** They were read as Mon 10–8:30, Tue–Thu 10–10, Fri 10–11,
+  Sat 11–11, Sun 12–10. Double-check them with the owner.
+- **Logo.** The nav uses the text "PINO'S". Swap in their logo file if they want it.
+- **Wall photos.** "Your photo here" placeholders. Use real customer photos only with permission.
 
 ## Images
 
@@ -45,8 +46,8 @@ with `python3 tools/art.py public/img && python3 tools/scenes.py public/img`). T
 | `hero-pizza.svg` | Hero: pizza on a peel, seen from above (cut-out, transparent background) | ~9:8 |
 | `cutter.svg` | Hero: the two draggable pizza cutters (one mirrored) | tall, transparent |
 | `shakers.svg`, `oil.svg` | Hero: chili flakes & parmesan, chili oil (cut-outs) | transparent |
-| `pizza-*.svg` | Menu cards and strip thumbnails | 1:1 |
-| `day-*-1/2.svg` | Two photos per hour | 3:4 vertical |
+| `pizza-*.svg` | Menu cards and strip thumbnails (`pizza-sicilian`, `pizza-nona` are square pies) | 1:1 |
+| `day-open/lunch/dinner/late-1/2.svg` | Two pictures per hour | 3:4 vertical |
 | `panorama.svg` | Dining room: oven → counter → booths | 3:1 |
 | `wall-1…6.svg` | Pizza wall polaroids (phone-style shots) | 1:1 |
 | `pizza-stone.svg` | Closing: pizza on a stone (cut-out) | 1:1 |
@@ -62,6 +63,6 @@ play the hero entrance, refresh ScrollTrigger.
 - `src/motion/` — `smooth.js` (Lenis + anchors), `loader.js` (slice assembles), `hero.js` (entrance,
   parallax, draggable cutters with glide), `petals.js` (falling basil/flour, 3 canvas layers),
   `day.js` (pinned hours, one hour per wheel gesture down, free up, touch snap), `panorama.js`,
-  `menu.js`, `mural.js` (polaroid drop + drag), `closing.js` (ticket prints, giant name rises).
+  `menu.js`, `hours.js` (today's hours), `mural.js` (polaroid drop + drag), `closing.js` (ticket prints, giant name rises).
 - Reduced motion: no opening animation, no hero entrance, no parallax, no petals, no ticket printing,
   strips stop. Pinned sections still move with the scroll.

@@ -29,7 +29,7 @@
 .cut { position: absolute; filter: drop-shadow(14px 22px 0 rgba(26, 22, 20, .28)); user-select: none; -webkit-user-drag: none; }
 .cut--peel { width: min(46vw, 760px); left: 50%; top: calc(var(--nav-h) + 3vh + 11vw); margin-left: calc(min(46vw, 760px) * -.5); rotate: -7deg; }
 .cut--shakers { width: min(15vw, 240px); left: 14%; top: 64%; rotate: 8deg; }
-.cut--oil { width: min(6.5vw, 105px); left: 71%; top: 66%; rotate: 12deg; }
+.cut--oil { width: min(6.5vw, 105px); left: 63%; top: 57%; rotate: 12deg; }
 .cut--cutter { width: min(6.5vw, 105px); pointer-events: auto; cursor: grab; touch-action: none; }
 .cut--cutter-r { left: 80%; top: 21vw; rotate: -14deg; }
 .cut--cutter-l { left: 10%; top: 40%; rotate: 14deg; scale: -1 1; }
@@ -77,3 +77,4 @@
   .hero__lede { font-size: 15px; }
   .hero__status { flex-wrap: wrap; gap: 12px; }
 }
+.status.is-closed .status__dot { background: var(--dough); opacity: .55; animation: none; box-shadow: none; }
