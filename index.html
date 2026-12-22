@@ -419,7 +419,7 @@ img{display:block;max-width:100%}
         </h2>
         <div class="rule" id="recRule"></div>
         <p class="intro split" data-split="words" data-stagger="34" data-cfg="150,24" data-delay="350" data-mode="forward">Built on the mats, tested in the cage. Here's where it stands.</p>
-        <p class="cage-key">Drag the center of the cage toward a discipline to see where I stand.</p>
+        <p class="cage-key">Drag the center of the cage toward a discipline to see my rating in it, like a fighter in a video game.</p>
       </div>
       <div class="plate" id="recPlate">
         <svg class="frame" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0.5H299.5V82L290 91.5H0.5Z" fill="var(--surface-black)" stroke="var(--accent)" vector-effect="non-scaling-stroke"/><line x1="90" y1="0.5" x2="90" y2="91.5" stroke="var(--accent)" vector-effect="non-scaling-stroke"/></svg>
@@ -918,19 +918,19 @@ function beginHero() {
   const canvas = document.getElementById("mapCanvas"), ctx = canvas.getContext("2d");
   const section = document.getElementById("record");
   const PITCH = 14, R = 1.75, THRESH = 0.34;
-  /* Drag the hub toward a discipline to read its percentage. Directions go clockwise from straight up.
-     pct is 0–100; null shows "No bouts yet". */
+  /* Drag the hub toward a discipline to read its skill rating, like a fighter's ratings in a video game.
+     Directions go clockwise from straight up. pct is 0–100; null shows "No bouts yet". */
   const CAGE = [
-    { name: "Wrestling", pct: 82 },
-    { name: "Jiu-jitsu", pct: 67 },
-    { name: "MMA",       pct: 0 },
-    { name: "Boxing",    pct: null },
-    { name: "Muay Thai", pct: null },
+    { name: "Wrestling", pct: 90 },
+    { name: "Jiu-jitsu", pct: 78 },
+    { name: "MMA",       pct: 70 },
+    { name: "Boxing",    pct: 62 },
+    { name: "Muay Thai", pct: 60 },
   ];
   const N = CAGE.length, STEP = (Math.PI * 2) / N, dirOf = (k) => -Math.PI / 2 + STEP * k;
   const box = document.getElementById("cageLabels");
-  box.innerHTML = CAGE.map((c) => `<span class="cg-name">${c.name}</span>`).join("") +
-    `<div class="cg-read" aria-live="polite"><b></b><span></span></div><span class="cg-hint">Drag me</span>` +
+  // no names on the cage itself: a discipline only shows up in the readout while you drag toward it
+  box.innerHTML = `<div class="cg-read" aria-live="polite"><b></b><span></span></div><span class="cg-hint">Drag me</span>` +
     `<button class="cg-knob" type="button" aria-label="Drag toward a discipline, or press the arrow keys, to see its percentage"></button>`;
   const names = [...box.querySelectorAll(".cg-name")], read = box.querySelector(".cg-read"), hint = box.querySelector(".cg-hint"), knob = box.querySelector(".cg-knob");
   let kx = 0, ky = 0, dragging = false, held = false, active = -1, shown = 0, used = false;
