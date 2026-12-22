@@ -59,7 +59,8 @@
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:max(1.4cqw,12px);margin-top:3rem}
 .gal>div{grid-column:span 2;aspect-ratio:4/5}
 .gal>.w4{grid-column:span 4;aspect-ratio:auto}
-@media (max-width:767px){.gal{grid-template-columns:1fr}.gal>div,.gal>.w4{grid-column:auto;aspect-ratio:4/3}}
+.gal>.w3{grid-column:span 3;aspect-ratio:4/5}
+@media (max-width:767px){.gal{grid-template-columns:1fr}.gal>div,.gal>.w4,.gal>.w3{grid-column:auto;aspect-ratio:4/3}#siGal>div{aspect-ratio:4/5}#siGal>.w4{aspect-ratio:3/2}}
 /* sponsor */
 .spons{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem}
 .spons .lede{max-width:32rem;margin-top:1.5rem;color:var(--foreground-on-dark-muted)}
@@ -231,7 +232,24 @@ gal("fightGal", [
   ["fight/ds67-corner-chef-whippems.jpg", "Between rounds with the corner", "w2"],
 ]);
 /* Savage Invitational 001 photos: add [file, description, "w2" or "w4"] rows; the section shows once there's one */
-const SI_PHOTOS = [];
+const SI_PHOTOS = [
+  ["fight/si001-focus.jpg", "Locking in before the match at Savage Invitational 001", "w2"],
+  ["fight/si001-profile.jpg", "Ashanti Maurice in profile before the match", "w2"],
+  ["fight/si001-profile-bw.jpg", "Black and white portrait before the match", "w2"],
+  ["fight/si001-shot.jpg", "Diving in on a shot against BJ Clagon", "w4"],
+  ["fight/si001-stance.jpg", "In stance, hand on the mat, facing BJ Clagon", "w2"],
+  ["fight/si001-scramble.jpg", "Scrambling on the mat, hooking BJ Clagon's leg", "w2"],
+  ["fight/si001-lift.jpg", "Both wrestlers off the ground in a scramble", "w2"],
+  ["fight/si001-ride.jpg", "Riding on top of BJ Clagon", "w2"],
+  ["fight/si001-ride-2.jpg", "Working from top with the flag behind", "w2"],
+  ["fight/si001-roll.jpg", "Rolling through on the mat", "w2"],
+  ["fight/si001-handshake.jpg", "Helping BJ Clagon up after the match", "w2"],
+  ["fight/si001-hug.jpg", "Hugging BJ Clagon after the match", "w2"],
+  ["fight/si001-mic.jpg", "On the mic after the match", "w2"],
+  ["fight/si001-fist.jpg", "Fist up to the crowd", "w2"],
+  ["fight/si001-shout.jpg", "Fired up after the match", "w3"],
+  ["fight/si001-after.jpg", "With BJ Clagon after Savage Invitational 001", "w3"],
+];
 if (SI_PHOTOS.length) { document.getElementById("siPhotos").hidden = false; gal("siGal", SI_PHOTOS); }
 gal("matGal", [
   ["wrestle-3.jpg", "Wrestling match, working from top", "w2"],
