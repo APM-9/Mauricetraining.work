@@ -46,6 +46,15 @@
 .bout dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 2rem;margin:0 0 1.8rem;text-transform:uppercase}
 .bout dt{font-size:var(--type-eyebrow);letter-spacing:.14em;color:var(--foreground-muted);padding-top:.2em}
 .bout dd{margin:0}
+/* past-fight poster */
+.bout .poster.past img{filter:grayscale(.55) brightness(.8)}
+.bout .poster .br{color:var(--foreground)}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap;padding:.6rem 1rem;border:2px solid var(--accent);background:rgb(10 11 12/.82);color:#fff;font-family:var(--font-display);font-weight:700;font-size:max(1.5cqw,17px);letter-spacing:.06em;text-transform:uppercase}
+.bout .res{color:var(--accent);font-weight:700}
+.watch-note{margin:.9rem 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--foreground-muted)}
+.replay{position:relative;margin-top:1.4rem;aspect-ratio:16/9;max-width:40rem;background:#000}
+.replay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bout+.bout{margin-top:0;border-top:0}
 /* galleries */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:max(1.4cqw,12px);margin-top:3rem}
 .gal>div{grid-column:span 2;aspect-ratio:4/5}
@@ -69,8 +78,8 @@
         <div class="board" data-rise="500">
           <div><b data-rise="600" id="recMma">0-1-0</b><span>Amateur MMA · W-L-D</span></div>
           <div><b data-rise="700" id="recBjj">2-1-0</b><span>Amateur BJJ · W-L-D</span></div>
-          <div><b data-rise="800">147</b><span>Fight weight (lb)</span></div>
-          <div><b data-rise="900">WRS</b><span>Wrestling base</span></div>
+          <div><b data-rise="800" id="recWrs">0-1-0</b><span>Wrestling · W-L-D</span></div>
+          <div><b data-rise="900">147</b><span>Fight weight (lb)</span></div>
         </div>
       </div>
     </section>
@@ -89,14 +98,31 @@
   <div class="inner" style="padding-top:max(9cqw,110px)">
     <span class="eyebrow" data-fade="0">History</span>
     <h2 class="display big" style="margin-top:1rem"><span style="display:flex"><span class="split" data-split="words">Past fights</span><span class="stop" data-fade="240">.</span></span></h2>
+    <article class="bout si" id="si001" data-rise="300">
+      <div class="poster past"><span class="br" aria-hidden="true"><svg style="top:0;left:0;transform:scaleX(-1)"><use href="#corner"/></svg><svg style="top:0;right:0"><use href="#corner"/></svg><svg style="bottom:0;left:0;transform:scale(-1)"><use href="#corner"/></svg><svg style="bottom:0;right:0;transform:scaleY(-1)"><use href="#corner"/></svg></span><img src="img/fight/si001-poster.jpg" alt="Savage Invitational 001 poster: BJ Clagon vs Ashanti Maurice, December 20th" loading="lazy"><span class="stamp">Past fight · Dec 20, 2026</span></div>
+      <div>
+        <h3>Savage Invitational 001</h3>
+        <dl><dt>Date</dt><dd>December 20, 2026</dd><dt>Bout</dt><dd>Folkstyle wrestling exhibition</dd><dt>Opponent</dt><dd>BJ Clagon</dd><dt>Result</dt><dd class="res">Loss · by one takedown</dd></dl>
+        <div id="siWatch"></div>
+      </div>
+    </article>
     <article class="bout" data-rise="300">
       <img src="img/ds67-faceoff.jpg" alt="Dead Serious 67 poster: Ohene versus Maurice, March 28th 2026" loading="lazy">
       <div>
         <h3>Dead Serious 67</h3>
-        <dl><dt>Date</dt><dd>March 28, 2026</dd><dt>Venue</dt><dd>Showboat, Atlantic City NJ</dd><dt>Bout</dt><dd>Amateur MMA vs Ohene</dd><dt>Weight</dt><dd>147–154 lb</dd><dt>Promotion</dt><dd>Dead Serious Promotions</dd></dl>
+        <dl><dt>Date</dt><dd>March 28, 2026</dd><dt>Venue</dt><dd>Showboat, Atlantic City NJ</dd><dt>Bout</dt><dd>Amateur MMA vs Ohene</dd><dt>Weight</dt><dd>147–154 lb</dd><dt>Promotion</dt><dd>Dead Serious Promotions</dd><dt>Result</dt><dd class="res">Loss</dd></dl>
         <span id="replayCta"></span>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="block dark on-dark auto" id="siPhotos" data-arm hidden>
+  <canvas class="chequer" data-carry="light" aria-hidden="true"></canvas>
+  <div class="inner" style="padding-top:max(9cqw,110px)">
+    <span class="eyebrow" data-fade="0">Savage Invitational 001</span>
+    <h2 class="display h2" style="margin-top:1rem"><span style="display:flex"><span class="split" data-split="words">Match day</span><span class="stop" data-fade="240">.</span></span></h2>
+    <div class="gal" id="siGal"></div>
   </div>
 </section>
 
@@ -134,13 +160,31 @@
 
 <div data-v2-footer data-head="Stay ready|stay hungry"></div>
 
-<script src="assets/site.js?v=20261205"></script>
+<script src="assets/site.js?v=20261222"></script>
 <script type="module">
 import { boot, ctaHTML, plateHTML, href, onView, rise } from "./assets/v2.js";
 const S = window.SITE;
 const ext = ' target="_blank" rel="noopener"';
 document.getElementById("recMma").textContent = S.record.mma;
 document.getElementById("recBjj").textContent = S.record.bjj;
+document.getElementById("recWrs").textContent = S.record.wrestling || "0-1-0";
+
+/* Savage Invitational 001: open the stream at my match (site.js → si001) */
+{
+  const R = S.si001 || {}, box = document.getElementById("siWatch");
+  const secs = (t) => String(t || "").split(":").reduce((a, n) => a * 60 + (+n || 0), 0);
+  if (R.watch) {
+    const s0 = secs(R.start), s1 = secs(R.end);
+    const u = new URL(R.watch);
+    let embed = "";
+    const yt = u.hostname.includes("youtu") ? (u.hostname === "youtu.be" ? u.pathname.slice(1) : u.searchParams.get("v") || u.pathname.split("/").pop()) : "";
+    if (s0) u.searchParams.set("t", s0 + (yt ? "s" : ""));
+    if (yt) embed = `https://www.youtube-nocookie.com/embed/${yt}?start=${s0}${s1 ? "&end=" + s1 : ""}&rel=0`;
+    box.innerHTML = ctaHTML("Watch my match", u.href, { target: ext }) +
+      (R.start ? `<p class="watch-note">My match: ${R.start}${R.end ? " – " + R.end : ""} in the stream</p>` : "") +
+      (embed ? `<div class="replay"><iframe src="${embed}" title="Savage Invitational 001: Ashanti Maurice vs BJ Clagon" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : "");
+  }
+}
 document.getElementById("replayCta").innerHTML = ctaHTML("Watch the replay", "https://tickets.avp.live/events/dead-serious-mma-promotions-presents-dead-serious-67-showboat-march28-2026", { target: ext });
 document.getElementById("sponsCtas").innerHTML = ctaHTML("Sponsor", href("contact.html") + "?topic=sponsorship") + ctaHTML("Support the camp", href("merch.html") + "#support", { hollow: true });
 
@@ -186,6 +230,9 @@ gal("fightGal", [
   ["fight/ds67-jab.jpg", "Throwing a jab in the cage", "w4"],
   ["fight/ds67-corner-chef-whippems.jpg", "Between rounds with the corner", "w2"],
 ]);
+/* Savage Invitational 001 photos: add [file, description, "w2" or "w4"] rows; the section shows once there's one */
+const SI_PHOTOS = [];
+if (SI_PHOTOS.length) { document.getElementById("siPhotos").hidden = false; gal("siGal", SI_PHOTOS); }
 gal("matGal", [
   ["wrestle-3.jpg", "Wrestling match, working from top", "w2"],
   ["asbury-3.jpg", "Training partners at Asbury Park", "w2"],
