@@ -198,17 +198,16 @@ img{display:block;max-width:100%}
 .plate .rows dd{margin:0}
 .cage-key{margin-top:.9rem;width:max(18cqw,15rem);font-size:max(.9cqw,13px);line-height:1.35;color:var(--foreground-on-dark);opacity:.7}
 .cage-labels{position:absolute;inset:0;z-index:10;pointer-events:none;margin:0}
-.cq{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.55em .75em .6em;background:rgba(10,11,13,.84);border:1px solid rgba(232,50,43,.45);text-align:center;text-transform:uppercase;line-height:1;white-space:nowrap;opacity:0;transition:opacity .6s ease}
-.cq.on{opacity:1}
-.cq.none{border-color:rgba(255,255,255,.16)}
-.cq dt{font-family:var(--font-display);font-size:max(1.5cqw,15px);letter-spacing:.01em;color:#fff}
-.cq dd{margin:0}
-.cq .rec{font-size:max(.9cqw,12px);color:#fff}
-.cq .sub{font-size:max(.65cqw,9px);letter-spacing:.04em;opacity:.7}
-.cq .tag{font-size:max(.7cqw,9px);letter-spacing:.06em;color:var(--accent)}
-.cq .tag.weak{color:#c9a19e}
-.cq .tag.none{color:#8a939b}
-@media (max-width:639px){.cq{padding:.4em .45em .45em;gap:.3em}}
+.cg-name{position:absolute;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:max(1.25cqw,14px);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap;transition:color .25s ease,transform .25s ease}
+.cg-name.on{opacity:0}
+.cg-knob{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;padding:0;background:none;border-radius:50%;cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cg-knob:active{cursor:grabbing}
+.cg-knob:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cg-read{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.5em .8em;background:rgba(10,11,13,.88);border:1px solid var(--accent);text-transform:uppercase;line-height:.9;white-space:nowrap;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.cg-read.on{opacity:1}
+.cg-read b{font-family:var(--font-display);font-weight:400;font-size:max(2.6cqw,30px);color:var(--accent)}
+.cg-read span{font-size:max(.8cqw,11px);letter-spacing:.06em}
+.cg-hint{position:absolute;transform:translate(-50%,0);font-size:max(.7cqw,10px);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;transition:opacity .4s ease}
 
 /* ---------- timeline ---------- */
 [data-timeline]{container-type:inline-size;position:relative;isolation:isolate;width:100%;background:var(--surface-black);color:var(--foreground-on-dark);padding-bottom:10.4167cqw;--g:max(2.2222cqw,24px)}
@@ -411,7 +410,7 @@ img{display:block;max-width:100%}
   <section data-record id="record">
     <canvas class="map" id="mapCanvas" aria-hidden="true"></canvas>
     <canvas class="chequer" data-carry="light" aria-hidden="true"></canvas>
-    <dl class="cage-labels" id="cageLabels" aria-label="Strong and weak points by discipline"></dl>
+    <div class="cage-labels" id="cageLabels"></div>
     <div class="rec-col">
       <div>
         <h2 class="display h2">
@@ -420,7 +419,7 @@ img{display:block;max-width:100%}
         </h2>
         <div class="rule" id="recRule"></div>
         <p class="intro split" data-split="words" data-stagger="34" data-cfg="150,24" data-delay="350" data-mode="forward">Built on the mats, tested in the cage. Here's where it stands.</p>
-        <p class="cage-key">The cage as a pie chart, one slice per discipline. The more of a slice that's lit, the better my record there.</p>
+        <p class="cage-key">Drag the center of the cage toward a discipline to see where I stand.</p>
       </div>
       <div class="plate" id="recPlate">
         <svg class="frame" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0.5H299.5V82L290 91.5H0.5Z" fill="var(--surface-black)" stroke="var(--accent)" vector-effect="non-scaling-stroke"/><line x1="90" y1="0.5" x2="90" y2="91.5" stroke="var(--accent)" vector-effect="non-scaling-stroke"/></svg>
@@ -919,28 +918,48 @@ function beginHero() {
   const canvas = document.getElementById("mapCanvas"), ctx = canvas.getContext("2d");
   const section = document.getElementById("record");
   const PITCH = 14, R = 1.75, THRESH = 0.34;
-  /* Strongholds and weaknesses: the cage as a pie, one slice per discipline, lit by the record.
-     rec is [wins, losses, draws] and sets how much of the slice lights up; null means no bouts yet.
-     show replaces the record text on the label, sub adds a small line under it, and tag replaces the Stronghold / Weakness word. */
+  /* Drag the hub toward a discipline to read its percentage. Directions go clockwise from straight up.
+     pct is 0–100; null shows "No bouts yet". */
   const CAGE = [
-    { name: "Wrestling", rec: [95, 21, 0], show: "95+ W · 20+ L", sub: "High school + Savage 001" },
-    { name: "Jiu-jitsu", rec: [2, 1, 0], sub: "Blue belt" },
-    { name: "MMA",       rec: [0, 1, 0], sub: "1 amateur bout", tag: "Still to show" },
-    { name: "Boxing",    rec: null },
-    { name: "Muay Thai", rec: null },
+    { name: "Wrestling", pct: 82 },
+    { name: "Jiu-jitsu", pct: 67 },
+    { name: "MMA",       pct: 0 },
+    { name: "Boxing",    pct: null },
+    { name: "Muay Thai", pct: null },
   ];
-  for (const c of CAGE) {
-    const n = c.rec ? c.rec[0] + c.rec[1] + c.rec[2] : 0;
-    c.score = n ? (c.rec[0] + c.rec[2] / 2) / n : 0;
-    c.kind = !n ? "none" : c.score > 0.5 ? "strong" : c.score === 0.5 ? "even" : "weak";
-  }
-  const N = CAGE.length, SLICE = (Math.PI * 2) / N, A0 = -Math.PI / 2 - SLICE / 2;
-  const TAG = { strong: "Stronghold", even: "Even", weak: "Weakness", none: "No bouts yet" };
-  const labelBox = document.getElementById("cageLabels");
-  labelBox.innerHTML = CAGE.map((c) => `<div class="cq${c.kind === "none" ? " none" : ""}"><dt>${c.name}</dt><dd class="rec">${c.show || (c.rec ? c.rec.join("-") : "–")}</dd>${c.sub ? `<dd class="sub">${c.sub}</dd>` : ""}<dd class="tag${c.kind === "weak" ? " weak" : c.kind === "none" ? " none" : ""}">${c.tag || TAG[c.kind]}</dd></div>`).join("");
-  const qLabels = [...labelBox.children];
-  const sliceOf = (x, y) => { let a = Math.atan2(y - cy, x - cx) - A0; a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); return Math.min(N - 1, Math.floor(a / SLICE)); };
-  let fill = 0;
+  const N = CAGE.length, STEP = (Math.PI * 2) / N, dirOf = (k) => -Math.PI / 2 + STEP * k;
+  const box = document.getElementById("cageLabels");
+  box.innerHTML = CAGE.map((c) => `<span class="cg-name">${c.name}</span>`).join("") +
+    `<div class="cg-read" aria-live="polite"><b></b><span></span></div><span class="cg-hint">Drag me</span>` +
+    `<button class="cg-knob" type="button" aria-label="Drag toward a discipline, or press the arrow keys, to see its percentage"></button>`;
+  const names = [...box.querySelectorAll(".cg-name")], read = box.querySelector(".cg-read"), hint = box.querySelector(".cg-hint"), knob = box.querySelector(".cg-knob");
+  let kx = 0, ky = 0, dragging = false, held = false, active = -1, shown = 0, used = false;
+  const pick = () => {
+    const d = Math.hypot(kx, ky);
+    let k = -1;
+    if (d > Math.max(18, rad * 0.12)) { let a = Math.atan2(ky, kx) + Math.PI / 2; a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); k = Math.round(a / STEP) % N; }
+    if (k !== active) {
+      active = k; shown = 0;
+      names.forEach((n, i) => n.classList.toggle("on", i === k));
+      if (k >= 0) { const c = CAGE[k]; read.querySelector("b").textContent = c.pct == null ? "–" : `${c.pct}%`; read.querySelector("span").textContent = c.pct == null ? `${c.name} · No bouts yet` : c.name; }
+      read.classList.toggle("on", k >= 0);
+    }
+  };
+  const setKnob = (x, y) => { const d = Math.hypot(x, y), m = rad * 0.8; if (d > m) { x *= m / d; y *= m / d; } kx = x; ky = y; pick(); };
+  const firstUse = () => { if (!used) { used = true; hint.style.opacity = 0; } };
+  knob.addEventListener("pointerdown", (e) => { target.on = false; dragging = true; held = false; firstUse(); knob.setPointerCapture(e.pointerId); e.preventDefault(); });
+  knob.addEventListener("pointermove", (e) => { if (!dragging) return; const r = section.getBoundingClientRect(); setKnob(e.clientX - r.left - cx, e.clientY - r.top - cy); });
+  const drop = () => { dragging = false; };
+  knob.addEventListener("pointerup", drop); knob.addEventListener("pointercancel", drop);
+  knob.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (e.key === "Escape") { held = false; return; }
+    if (!step) return;
+    e.preventDefault(); firstUse(); held = true;
+    const k = active < 0 ? 0 : (active + step + N) % N;
+    setKnob(Math.cos(dirOf(k)) * rad * 0.5, Math.sin(dirOf(k)) * rad * 0.5);
+  });
+  knob.addEventListener("blur", () => { held = false; });
   let dots = [], W = 0, H = 0, cx = 0, cy = 0, rad = 0, oct = [], lap = 0, heat = 1, armed = false;
   let target = { x: 0, y: 0, on: false }, light = { x: 0, y: 0, heat: 0 }, spread = 0, ping = 0, drift = 0;
   const levels = new Map();
@@ -959,8 +978,8 @@ function beginHero() {
     const wide = W >= 1024;
     cx = wide ? W * 0.6 : W * 0.5; cy = H * (W < 640 ? 0.57 : 0.52); rad = Math.min(W * (wide ? 0.3 : 0.42), H * 0.42);
     oct = Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 8 + (i * Math.PI) / 4; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; });
-    const off = rad * 0.6;
-    qLabels.forEach((el, q) => { const a = A0 + SLICE * (q + 0.5); el.style.left = `${cx + Math.cos(a) * off}px`; el.style.top = `${cy + Math.sin(a) * off}px`; });
+    names.forEach((el, k) => { el.style.left = `${cx + Math.cos(dirOf(k)) * rad * 0.74}px`; el.style.top = `${cy + Math.sin(dirOf(k)) * rad * 0.74}px`; });
+    hint.style.left = `${cx}px`; hint.style.top = `${cy + rad * 0.2 + 6}px`;
     dots = [];
     for (let y = PITCH / 2; y < H; y += PITCH) for (let x = PITCH / 2; x < W; x += PITCH)
       if (inOct(x, y)) dots.push({ x, y, i: Math.round(x / PITCH), j: Math.round(y / PITCH) });
@@ -976,7 +995,7 @@ function beginHero() {
     return out;
   };
   addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || !armed) return;
+    if (e.pointerType !== "mouse" || !armed || dragging) return;
     const r = section.getBoundingClientRect();
     target = { x: e.clientX - r.left, y: e.clientY - r.top, on: e.clientY >= r.top && e.clientY <= r.bottom };
   });
@@ -996,7 +1015,23 @@ function beginHero() {
     ctx.strokeStyle = ghost; ctx.lineWidth = 1.2; for (const k of [1.12, 1.38]) { ctx.beginPath(); ctx.arc(cx, cy, rad * k, 0, 7); ctx.stroke(); }
     const v = 1 - (1 - ping) * (1 - ping);
     ctx.globalAlpha = 0.4 * (1 - v) ** 2; ctx.strokeStyle = accent; ctx.beginPath(); ctx.arc(cx, cy, 6 + v * rad * 0.24, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.fillStyle = "#f7fafb"; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
+    // the knob springs back to the hub when let go
+    if (!dragging && !held) { const k = 1 - Math.exp(-dt / 0.12); kx -= kx * k; ky -= ky * k; if (Math.hypot(kx, ky) < 0.5) { kx = ky = 0; } pick(); }
+    knob.style.left = `${cx + kx}px`; knob.style.top = `${cy + ky}px`;
+    read.style.left = `${cx + kx}px`; read.style.top = `${cy + ky - 22}px`;
+    if (active >= 0) {
+      const c = CAGE[active], target = (c.pct || 0) / 100;
+      shown += (target - shown) * (1 - Math.exp(-dt / 0.18));
+      const a = dirOf(active), r0 = rad * 0.16, r1 = r0 + (rad * 0.92 - r0) * shown;
+      // the reach toward that discipline: a lit fan out to its percentage
+      ctx.save(); ctx.beginPath(); oct.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.clip();
+      ctx.fillStyle = "rgba(232,50,43,.22)"; ctx.beginPath(); ctx.arc(cx, cy, r1, a - STEP / 2, a + STEP / 2); ctx.arc(cx, cy, r0, a + STEP / 2, a - STEP / 2, true); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r1, a - STEP / 2, a + STEP / 2); ctx.stroke();
+      ctx.restore();
+    }
+    if (kx || ky) { ctx.strokeStyle = "#f7fafb"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + kx, cy + ky); ctx.stroke(); }
+    ctx.fillStyle = "#f7fafb"; ctx.beginPath(); ctx.arc(cx + kx, cy + ky, dragging ? 9 : 7, 0, 7); ctx.fill();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx + kx, cy + ky, dragging ? 15 : 12, 0, 7); ctx.stroke();
     // the reticle light
     const wanted = target.on ? 0.95 : 0;
     const px = light.x, py = light.y;
@@ -1020,21 +1055,9 @@ function beginHero() {
         if (val > (levels.get(d) || 0)) levels.set(d, val);
       }
     }
-    // each corner of the cage lights from the centre out, as far as that discipline's level
-    const lit = (d) => { const c = CAGE[sliceOf(d.x, d.y)], r = Math.hypot(d.x - cx, d.y - cy); return c.score > 0 && r > rad * 0.2 && r <= fill * (0.2 + 0.82 * c.score) * rad; };
     ctx.fillStyle = dot; ctx.beginPath();
-    for (const d of dots) { if ((levels.get(d) || 0) >= THRESH || (fill && lit(d))) continue; ctx.moveTo(d.x + R, d.y); ctx.arc(d.x, d.y, R, 0, 7); }
+    for (const d of dots) { if ((levels.get(d) || 0) >= THRESH) continue; ctx.moveTo(d.x + R, d.y); ctx.arc(d.x, d.y, R, 0, 7); }
     ctx.fill();
-    if (fill) {
-      ctx.fillStyle = accent; ctx.globalAlpha = 0.55; ctx.beginPath();
-      for (const d of dots) { if ((levels.get(d) || 0) >= THRESH || !lit(d)) continue; ctx.rect(d.x - 2.6, d.y - 2.6, 5.2, 5.2); }
-      ctx.fill(); ctx.globalAlpha = 1;
-      // the lines that cut the cage into slices
-      ctx.save(); ctx.beginPath(); oct.forEach((p, k) => (k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.clip();
-      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = fill; ctx.beginPath();
-      for (let k = 0; k < N; k++) { const a = A0 + SLICE * k; ctx.moveTo(cx + Math.cos(a) * rad * 0.16, cy + Math.sin(a) * rad * 0.16); ctx.lineTo(cx + Math.cos(a) * rad * 1.2, cy + Math.sin(a) * rad * 1.2); }
-      ctx.stroke(); ctx.restore();
-    }
     for (const [d, val] of levels) {
       if (val < THRESH || (d.i + d.j) & 1) continue;
       const t = Math.min(1, (val - THRESH) / (1 - THRESH)), side = PITCH * (0.7 + 0.3 * t);
@@ -1073,8 +1096,8 @@ function beginHero() {
         stop();
         const c0 = performance.now();
         const s2 = subscribe((n) => { const k = clamp01((n - c0) / 800); heat = 1 - (1 - (1 - k) ** 3); if (k >= 1) { s2(); armed = true; } });
-        const s3 = subscribe((n) => { const k = clamp01((n - c0) / (REDUCED ? 1 : 1400)); fill = 1 - (1 - k) ** 3; if (k >= 1) s3(); });
-        qLabels.forEach((el, i) => setTimeout(() => el.classList.add("on"), REDUCED ? 0 : 300 + i * 160));
+        // one nudge toward wrestling so people see the hub moves
+        if (!REDUCED) setTimeout(() => { if (used) return; held = true; setKnob(0, -rad * 0.45); setTimeout(() => { if (!dragging) held = false; }, 1400); }, 500);
       }
     });
     rise(document.getElementById("recPlate"), 260);
