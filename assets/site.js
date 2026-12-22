@@ -36,9 +36,9 @@ window.SITE = {
      and the times my match starts and ends in the stream, like "1:02:10".
      The Fights page builds a link that opens the stream at "start". */
   si001: {
-    watch: "",
-    start: "",
-    end: ""
+    watch: "https://www.youtube.com/watch?v=Qj1A5qjE-Eg",
+    start: "1:44:30",
+    end: "1:58:03"
   },
 
   /* ================= FITNESS COACHING: TRUST DETAILS =================
