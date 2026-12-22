@@ -10,7 +10,8 @@ window.SITE = {
   /* Fight record (Wins-Losses-Draws). Update after every fight. */
   record: {
     mma: "0-1-0",
-    bjj: "2-1-0"
+    bjj: "2-1-0",
+    wrestling: "0-1-0"   /* Savage Invitational 001, exhibition */
   },
 
   /* Next fight. Leave date as "" to show "Next fight: TBA".
@@ -18,17 +19,26 @@ window.SITE = {
                 opponent: "TBA", venue: "Showboat, Atlantic City NJ",
                 weight: "147–154 lbs", tickets: "https://..." } */
   nextFight: {
-    date: "2026-12-20T00:00:00",
-    event: "Savage Invitational 001",
-    type: "Folkstyle wrestling match",
-    opponent: "BJ Clagon",
-    venue: "Invitation only · location undisclosed",
+    date: "",
+    event: "",
+    type: "",
+    opponent: "",
+    venue: "",
     weight: "",
-    poster: "img/fight/si001-poster.jpg",
-    tickets: "https://buy.stripe.com/4gMeVcgM442F4nb4WS0sU04",
-    ticketLabel: "Buy tickets · General admission $60",
-    vipTickets: "https://buy.stripe.com/eVqfZg2Vebv75rfahc0sU05",
-    vipLabel: "VIP tickets · $100"
+    poster: "",
+    tickets: "",
+    ticketLabel: "",
+    vipTickets: "",
+    vipLabel: ""
+  },
+
+  /* Savage Invitational 001 replay. Paste the YouTube or Kick link in "watch",
+     and the times my match starts and ends in the stream, like "1:02:10".
+     The Fights page builds a link that opens the stream at "start". */
+  si001: {
+    watch: "",
+    start: "",
+    end: ""
   },
 
   /* ================= FITNESS COACHING: TRUST DETAILS =================

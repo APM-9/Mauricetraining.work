@@ -359,11 +359,9 @@ img{display:block;max-width:100%}
         <div class="panels" id="panels">
           <div class="bp">
             <svg class="c tl"><use href="#corner"/></svg><svg class="c tr"><use href="#corner"/></svg><svg class="c bl"><use href="#corner"/></svg><svg class="c br"><use href="#corner"/></svg>
-            <div class="eyebrow">Next match</div>
-            <dl><dt><b>Savage Invitational 001</b></dt><dd>Folkstyle vs BJ Clagon</dd><dd><time datetime="2026-12-20">Sun 20 Dec 2026</time></dd></dl>
-            <div class="cd" id="heroCountdown" aria-live="off"></div>
-            <a class="tix" href="https://buy.stripe.com/4gMeVcgM442F4nb4WS0sU04" target="_blank" rel="noopener">Buy tickets · GA $60 <span aria-hidden="true">↗</span></a>
-            <a class="tix vip" href="https://buy.stripe.com/eVqfZg2Vebv75rfahc0sU05" target="_blank" rel="noopener">VIP tickets · $100 <span aria-hidden="true">↗</span></a>
+            <div class="eyebrow">Last match</div>
+            <dl><dt><b>Savage Invitational 001</b></dt><dd>Folkstyle exhibition vs BJ Clagon</dd><dd><time datetime="2026-12-20">Sun 20 Dec 2026</time> · L, by one takedown</dd></dl>
+            <a class="tix" href="fights.html#si001">Watch &amp; photos <span aria-hidden="true">→</span></a>
           </div>
           <div class="bp">
             <svg class="c tl"><use href="#corner"/></svg><svg class="c tr"><use href="#corner"/></svg><svg class="c bl"><use href="#corner"/></svg><svg class="c br"><use href="#corner"/></svg>
@@ -371,7 +369,7 @@ img{display:block;max-width:100%}
             <dl class="stats3">
               <div><dt>MMA</dt><dd class="split" data-split="letters" data-stagger="26" data-cfg="200,24" data-delay="1000" style="column-gap:0">0-1-0</dd></div>
               <div><dt>BJJ</dt><dd class="split" data-split="letters" data-stagger="26" data-cfg="200,24" data-delay="1090" style="column-gap:0">2-1-0</dd></div>
-              <div><dt>Weight</dt><dd class="split" data-split="letters" data-stagger="26" data-cfg="200,24" data-delay="1180" style="column-gap:0">147</dd></div>
+              <div><dt>Wrestling</dt><dd class="split" data-split="letters" data-stagger="26" data-cfg="200,24" data-delay="1180" style="column-gap:0">0-1-0</dd></div>
             </dl>
           </div>
         </div>
@@ -418,7 +416,7 @@ img{display:block;max-width:100%}
         <dl class="rows">
           <div><dt>0-1-0</dt><dd>amateur mma</dd></div>
           <div><dt>2-1-0</dt><dd>amateur bjj</dd></div>
-          <div><dt>12.20</dt><dd>next: vs bj clagon</dd></div>
+          <div><dt>0-1-0</dt><dd>wrestling (exhibition)</dd></div>
         </dl>
       </div>
     </div>
@@ -478,8 +476,8 @@ img{display:block;max-width:100%}
   </div>
   <div class="cal" id="cal">
     <div class="card"><span class="round">Mar 2026</span><span class="name">Dead Serious 67</span><span class="date">Showboat, AC</span><span class="mark">L</span><span class="link" data-dir="1"></span></div>
-    <div class="card live"><span class="live-br" aria-hidden="true"><svg style="top:0;left:0;transform:scaleX(-1)"><use href="#corner"/></svg><svg style="top:0;right:0"><use href="#corner"/></svg><svg style="bottom:0;left:0;transform:scale(-1)"><use href="#corner"/></svg><svg style="bottom:0;right:0;transform:scaleY(-1)"><use href="#corner"/></svg></span><span class="round">Dec 2026</span><span class="name">Savage Invitational</span><span class="date">vs BJ Clagon</span><span class="mark"><svg viewBox="-7 -7 14 14"><circle id="pulse" r="5.5" fill="none" stroke="var(--accent)" vector-effect="non-scaling-stroke"/><circle r="5.5" fill="var(--accent)"/></svg></span><span class="link" data-dir="-1"></span></div>
-    <div class="card"><span class="round">2027</span><span class="name">Next fight</span><span class="date">TBA</span><span class="mark"><svg viewBox="-7 -7 14 14"><circle r="5" fill="none" stroke="#fff"/></svg></span></div>
+    <div class="card"><span class="round">Dec 2026</span><span class="name">Savage Invitational</span><span class="date">vs BJ Clagon</span><span class="mark">L</span><span class="link" data-dir="-1"></span></div>
+    <div class="card live"><span class="live-br" aria-hidden="true"><svg style="top:0;left:0;transform:scaleX(-1)"><use href="#corner"/></svg><svg style="top:0;right:0"><use href="#corner"/></svg><svg style="bottom:0;left:0;transform:scale(-1)"><use href="#corner"/></svg><svg style="bottom:0;right:0;transform:scaleY(-1)"><use href="#corner"/></svg></span><span class="round">2027</span><span class="name">Next fight</span><span class="date">TBA</span><span class="mark"><svg viewBox="-7 -7 14 14"><circle id="pulse" r="5.5" fill="none" stroke="var(--accent)" vector-effect="non-scaling-stroke"/><circle r="5.5" fill="var(--accent)"/></svg></span></div>
   </div>
 </section>
 
@@ -887,18 +885,6 @@ function beginHero() {
   rise(document.getElementById("actions"), 1500, "1.25rem");
 }
 
-/* hero countdown to Savage Invitational 001 */
-{
-  const box = document.getElementById("heroCountdown"), when = new Date("2026-12-20T00:00:00");
-  const tick = () => {
-    const d = when - new Date();
-    if (d <= 0) { box.textContent = "Match day."; return; }
-    const parts = [[Math.floor(d / 864e5), "days"], [Math.floor((d % 864e5) / 36e5), "hrs"], [Math.floor((d % 36e5) / 6e4), "min"], [Math.floor((d % 6e4) / 1e3), "sec"]];
-    box.innerHTML = parts.map(([n, l]) => `<span><b>${n}</b>${l}</span>`).join("");
-  };
-  tick(); setInterval(tick, 1000);
-}
-
 /* menu sheet */
 {
   const sheet = document.getElementById("sheet"), close = document.getElementById("close");
@@ -1056,7 +1042,7 @@ function beginHero() {
     { frame: "side", align: "right", year: "BJJ", img: "img/asbury-3.jpg", alt: "Training partners at Asbury Park" },
     { frame: "centre", year: "03.28", img: "img/fight/ds67-jab.jpg", alt: "Throwing a jab at Dead Serious 67", lead: "Into the cage.", copy: "First amateur MMA fight: Dead Serious 67 at the Showboat, Atlantic City, 147–154 lb." },
     { frame: "side", align: "left", year: "Camp", img: "img/fight/gtg-training-partner.jpg", alt: "After training at GTG Gym" },
-    { frame: "centre", year: "12.20", img: "img/fight/si001-poster.jpg", alt: "Savage Invitational 001 poster: BJ Clagon vs Ashanti Maurice", lead: "Back to the mats.", copy: "Savage Invitational 001: a folkstyle match against BJ Clagon. Invitation only." },
+    { frame: "centre", year: "12.20", img: "img/fight/si001-poster.jpg", alt: "Savage Invitational 001 poster: BJ Clagon vs Ashanti Maurice", lead: "Back to the mats.", copy: "Savage Invitational 001: a folkstyle exhibition against BJ Clagon. Lost by one takedown." },
   ];
   const rowsEl = document.getElementById("rows"), section = document.getElementById("timeline");
   const PAR = { side: 60, centre: 20, copy: 110 };
